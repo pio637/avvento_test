@@ -229,6 +229,18 @@
             box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.2);
         }
 
+        /* Animazione scuotimento delicato se la finestra è chiusa a chiave o congelata */
+        @keyframes gentleShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg) scale(1.02); }
+            50% { transform: rotate(3deg) scale(1.02); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        .shake-locked {
+            animation: gentleShake 0.4s ease-in-out;
+        }
+
         /* Effetto bagliore caldo della finestra del giorno corrente */
         @keyframes todayGlow {
             0%, 100% { 
@@ -434,6 +446,14 @@
             </div>
         </header>
 
+        <!-- Toast / Messaggio dolce e giocoso quando si clicca una finestra futura o congelata -->
+        <div id="grinch-toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
+            <div class="bg-[#111E32]/95 backdrop-blur-md border border-[#E6B85C]/50 text-slate-100 px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+                <span class="text-xl shrink-0">❄️</span>
+                <p id="grinch-toast-msg" class="text-xs sm:text-sm font-normal leading-snug"></p>
+            </div>
+        </div>
+
         <!-- ========================================================================
              🏡 FACCIATA DELLA CASA DI NATALE PIÙ LARGA E BASSA (6 FINESTRE x 4 RIGHE)
              ======================================================================== -->
@@ -538,12 +558,12 @@
 
     <script>
         /**
-- ============================================================================
-- 🎁 ELENCO DEI 24 REGALI PERSONALIZZABILI
-- Tipi disponibili: 'coupon', 'wheel', 'scratch', 'secret', 'quiz', 'challenge',
--                   'audio', 'clue', 'letter', 'photo', 'countdown', 'link',
--                   'cards', 'dice', 'capsule', 'constellation', 'snowglobe', 'note'
-- ============================================================================
+         * ============================================================================
+         * 🎁 ELENCO DEI 24 REGALI PERSONALIZZABILI
+         * Tipi disponibili: 'coupon', 'wheel', 'scratch', 'secret', 'quiz', 'challenge',
+         *                   'audio', 'clue', 'letter', 'photo', 'countdown', 'link',
+         *                   'cards', 'dice', 'capsule', 'constellation', 'snowglobe', 'note'
+         * ============================================================================
          */
         const gifts = [
             {
@@ -661,7 +681,7 @@
             {
                 day: 14,
                 type: 'dice',
-                title: 'Il Dado dell’Amore 🎲',
+                title: 'Il lancio del dado🎲',
                 message: 'Lancia il dado qui sotto e scopri quale coccola o sfida esce per noi:',
                 faces: [
                     { emoji: '💆‍♀️', label: 'Grattini 15 min' },
@@ -671,7 +691,7 @@
                     { emoji: '💋', label: '10 baci dove vuoi tu' },
                     { emoji: '👑', label: 'Un tuo desiderio subito' },
                     { emoji: '🍕', label: 'Pizza o sushi' },
-                    { emoji: '🤳', label: 'Foto insieme da stampare' }
+                    { emoji: '🤳', label: 'Foto insieme da stampare' },
                 ]
             },
             {
@@ -710,7 +730,7 @@
                 day: 19,
                 type: 'capsule',
                 title: 'Capsula del tempo ⏳',
-                message: 'Scrivi un desiderio, un posto dove vorresti andare o una promessa per noi nel 2027 e sigillala:'
+                message: 'Scrivi un desiderio, un posto dove vorresti andare o una promessa per noi nel 2027 e sigillala:',
             },
             {
                 day: 20,
@@ -767,6 +787,28 @@
             }
         ];
 
+        // Orari speciali di sblocco per determinati giorni (es. il 13 alle 12:00, il 20 alle 17:00)
+        const UNLOCK_HOURS = {
+            13: 12,
+            20: 17
+        };
+
+        // Messaggi dolci e giocosi quando si prova ad aprire una finestra futura
+        const lockedDateMessages = [
+            "Non sbirciare! Nemmeno un ladro ruberebbe un regalo in anticipo... torna il {day} dicembre!",
+            "Questa sorpresa è ancora avvolta nella neve fino al {day} dicembre. ❄️",
+            "Ci hai provato eh? La magia dell'Avvento funziona un giorno alla volta: ci vediamo il {day} dicembre!",
+            "Troppo presto! Questa finestra si aprirà solo il {day} dicembre.",
+            "Pazienza, Mari🌙! Il regalo del {day} dicembre sta ancora prendendo forma."
+        ];
+
+        // Messaggi per le finestre scadute (non aperte nel giorno giusto)
+        const missedDateMessages = [
+            "Oh no! La finestra del {day} dicembre è ormai congelata per sempre... ogni giorno ha la sua magia irripetibile!",
+            "Troppo tardi! Il {day} dicembre è passato e il vento d'inverno ha sigillato questa finestra per sempre.",
+            "Questa finestra apparteneva solo al {day} dicembre... ormai è chiusa a chiave nel passato!"
+        ];
+
         // Chiave per salvare i progressi sul telefono
         const STORAGE_KEY = 'winter_advent_opened_v2';
         let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -780,6 +822,8 @@
 
         // Elementi DOM
         const gridEl = document.getElementById('calendar-grid');
+        const toastEl = document.getElementById('grinch-toast');
+        const toastMsgEl = document.getElementById('grinch-toast-msg');
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
 
@@ -793,7 +837,7 @@
         const modalBody = document.getElementById('modal-body');
 
         /**
-- Helper per scorrere dolcemente la modale verso un nuovo elemento sbloccato
+         * Helper per scorrere dolcemente la modale verso un nuovo elemento sbloccato
          */
         function scrollModalToElement(el) {
             if (!modalScrollContainer || !el) return;
@@ -803,25 +847,83 @@
         }
 
         /**
-- Tutte le 24 caselle sono sempre sbloccate e apribili!
+         * Controlla lo stato temporale della finestra:
+         * 'today'  -> È esattamente oggi (apribile!)
+         * 'opened' -> Già aperta nel giorno giusto
+         * 'missed' -> Giorno passato e MAI aperto (persa per sempre / congelata!)
+         * 'future' -> Giorno futuro (non ancora apribile)
          */
         function getDayStatus(day) {
             if (openedDays.includes(day)) return 'opened';
+
             const now = new Date();
-            if (now.getMonth() === 11 && now.getDate() === day) return 'today';
-            return 'unlocked';
+            const month = now.getMonth(); // 0 = Gennaio, 11 = Dicembre
+            const date = now.getDate();
+            const hour = now.getHours();
+
+            if (month === 11) {
+                if (date === day) {
+                    const requiredHour = UNLOCK_HOURS[day];
+                    if (requiredHour !== undefined && hour < requiredHour) {
+                        return 'future';
+                    }
+                    return 'today';
+                }
+                if (date > day) return 'missed';
+                return 'future';
+            }
+            if (month === 0) {
+                return 'missed';
+            }
+            return 'future';
         }
 
         /**
-- Controlla se la finestra corrisponde al giorno di oggi (per evidenziarla)
+         * Controlla se la finestra corrisponde esattamente al giorno (e orario) di oggi
          */
         function isToday(day) {
             const now = new Date();
-            return now.getMonth() === 11 && now.getDate() === day;
+            if (now.getMonth() === 11 && now.getDate() === day) {
+                const requiredHour = UNLOCK_HOURS[day];
+                if (requiredHour !== undefined && now.getHours() < requiredHour) return false;
+                return true;
+            }
+            return false;
         }
 
         /**
-- Aggiorna la barra di progresso in alto
+         * Mostra un avviso dolce e giocoso quando si clicca una finestra futura o scaduta
+         */
+        let toastTimeout;
+        function showLockedToast(day, isMissed = false) {
+            const now = new Date();
+            const requiredHour = UNLOCK_HOURS[day];
+            let formattedMsg;
+
+            // Messaggio speciale nel giorno stesso prima dell'ora stabilita (es. 12:00 per il 13, 17:00 per il 20)
+            if (!isMissed && requiredHour !== undefined && now.getMonth() === 11 && now.getDate() === day && now.getHours() < requiredHour) {
+                formattedMsg = `Quasi ci siamo! La sorpresa del <strong class="text-[#E6B85C]">${day} dicembre</strong> si sbloccherà oggi alle <strong class="text-[#E6B85C]">${String(requiredHour).padStart(2, '0')}:00</strong>! 🕛✨`;
+            } else {
+                const list = isMissed ? missedDateMessages : lockedDateMessages;
+                const template = list[Math.floor(Math.random() * list.length)];
+                const dayLabel = requiredHour !== undefined ? `${day} (dalle ${String(requiredHour).padStart(2, '0')}:00)` : `${day}`;
+                formattedMsg = template.replace('{day}', `<strong class="text-[#E6B85C]">${dayLabel}</strong>`);
+            }
+
+            toastMsgEl.innerHTML = formattedMsg;
+            
+            toastEl.classList.remove('opacity-0', '-translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', '-translate-y-4');
+            }, 3800);
+        }
+
+        /**
+         * Aggiorna la barra di progresso in alto
          */
         function updateProgress() {
             const count = openedDays.length;
@@ -831,10 +933,17 @@
         }
 
         /**
-- Genera la griglia delle 24 FINESTRE della casa in ordine cronologico 1-24
+         * Genera la griglia delle 24 FINESTRE della casa in ordine cronologico 1-24
          */
         function renderCalendar() {
             gridEl.innerHTML = '';
+
+            const now = new Date();
+            const todayRequiredHour = now.getMonth() === 11 ? UNLOCK_HOURS[now.getDate()] : undefined;
+            const isLockedHourToday = (
+                todayRequiredHour !== undefined &&
+                now.getHours() < todayRequiredHour
+            );
 
             // Ordine cronologico consecutivo dall'1 al 24
             const doorOrder = Array.from({ length: 24 }, (_, i) => i + 1);
@@ -842,21 +951,39 @@
             doorOrder.forEach((day) => {
                 const status = getDayStatus(day);
                 const isOpened = status === 'opened';
+                const isMissed = status === 'missed';
+                const unlocked = status === 'today' || isOpened;
                 const today = isToday(day);
+                const isWaitingForHour = (isLockedHourToday && now.getDate() === day && !isOpened);
 
-                // Colore delle persiane: Rosso Natale per il 24, Verde Pino altrimenti
-                const shutterTheme = day === 24
-                    ? 'bg-gradient-to-b from-[#9E2A2B] to-[#6B1819] border-[#E6B85C]/60'
-                    : 'bg-gradient-to-b from-[#23483D] to-[#163028] border-[#3E7564]/50';
+                // Colore delle persiane: Ghiacciate/spente se persa, Rosso Natale per il 24, Verde Pino altrimenti
+                const shutterTheme = isMissed
+                    ? 'bg-gradient-to-b from-slate-700 to-slate-900 border-slate-500/50 opacity-80'
+                    : (day === 24
+                        ? 'bg-gradient-to-b from-[#9E2A2B] to-[#6B1819] border-[#E6B85C]/60'
+                        : 'bg-gradient-to-b from-[#23483D] to-[#163028] border-[#3E7564]/50');
 
-                const badgeStatusText = today ? 'OGGI' : 'Apri';
-                const badgeTextColor = today ? 'text-[#FBBF24]' : 'text-[#88C0A8]';
+                const badgeStatusText = today
+                    ? 'OGGI'
+                    : (isMissed
+                        ? 'PERSA 🧊'
+                        : (unlocked
+                            ? 'Apri'
+                            : (isWaitingForHour ? `${String(todayRequiredHour).padStart(2, '0')}:00` : '🔒')));
+
+                const badgeTextColor = today
+                    ? 'text-[#FBBF24]'
+                    : (isMissed
+                        ? 'text-sky-300'
+                        : (unlocked
+                            ? 'text-[#88C0A8]'
+                            : (isWaitingForHour ? 'text-[#E6B85C]' : 'text-amber-100/70')));
 
                 const wrapper = document.createElement('div');
                 wrapper.className = 'window-container';
 
                 wrapper.innerHTML = `
-                    <div id="door-${day}" class="window-frame ${isOpened ? 'is-open' : ''} ${today && !isOpened ? 'is-today' : ''}">
+                    <div id="door-${day}" class="window-frame ${isOpened ? 'is-open' : ''} ${today && !isOpened ? 'is-today' : ''} ${isMissed ? 'grayscale-[45%]' : ''}">
                         
                         <!-- INTERNO DELLA STANZA (visibile quando le due ante si aprono) -->
                         <div class="window-interior">
@@ -869,8 +996,8 @@
                         <!-- ANTA SINISTRA DELLA FINESTRA -->
                         <div class="shutter-left ${shutterTheme} flex flex-col justify-between p-1.5 shadow-md">
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
-                            <div class="w-full h-3/5 window-glass-closed rounded-sm border border-amber-200/25 flex items-center justify-end pr-0.5">
-                                <div class="w-1 h-2.5 bg-[#E6B85C] rounded-full shadow"></div>
+                            <div class="w-full h-3/5 ${isMissed ? 'bg-slate-950/70' : 'window-glass-closed'} rounded-sm border border-amber-200/25 flex items-center justify-end pr-0.5">
+                                <div class="w-1 h-2.5 ${isMissed ? 'bg-slate-500' : 'bg-[#E6B85C]'} rounded-full shadow"></div>
                             </div>
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
                         </div>
@@ -878,16 +1005,16 @@
                         <!-- ANTA DESTRA DELLA FINESTRA -->
                         <div class="shutter-right ${shutterTheme} flex flex-col justify-between p-1.5 shadow-md">
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
-                            <div class="w-full h-3/5 window-glass-closed rounded-sm border border-amber-200/25 flex items-center justify-start pl-0.5">
-                                <div class="w-1 h-2.5 bg-[#E6B85C] rounded-full shadow"></div>
+                            <div class="w-full h-3/5 ${isMissed ? 'bg-slate-950/70' : 'window-glass-closed'} rounded-sm border border-amber-200/25 flex items-center justify-start pl-0.5">
+                                <div class="w-1 h-2.5 ${isMissed ? 'bg-slate-500' : 'bg-[#E6B85C]'} rounded-full shadow"></div>
                             </div>
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
                         </div>
 
                         <!-- TARGHETTA CON NUMERO AL CENTRO DELLA FINESTRA -->
                         <div class="shutter-badge absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-300 ${isOpened ? 'opacity-0' : 'opacity-100'}">
-                            <div class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-[#1A0F0A]/90 border ${day === 24 || today ? 'border-[#E6B85C]' : 'border-amber-200/40'} shadow-lg flex flex-col items-center">
-                                <span class="font-holiday text-base sm:text-2xl font-bold leading-none ${day === 24 || today ? 'text-[#FBBF24]' : 'text-[#FFF8EB]'}">
+                            <div class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-[#1A0F0A]/90 border ${isMissed ? 'border-sky-400/40' : (day === 24 || today ? 'border-[#E6B85C]' : 'border-amber-200/40')} shadow-lg flex flex-col items-center">
+                                <span class="font-holiday text-base sm:text-2xl font-bold leading-none ${isMissed ? 'text-slate-400 line-through' : (day === 24 || today ? 'text-[#FBBF24]' : 'text-[#FFF8EB]')}">
                                     ${day}
                                 </span>
                                 <span class="text-[7px] sm:text-[9px] mt-0.5 font-semibold tracking-wide ${badgeTextColor}">
@@ -901,7 +1028,7 @@
                     </div>
                 `;
 
-                // Gestione click sulla finestra (sempre apribile)
+                // Gestione click sulla finestra
                 wrapper.addEventListener('click', () => handleDoorClick(day));
                 gridEl.appendChild(wrapper);
             });
@@ -910,10 +1037,20 @@
         }
 
         /**
-- Gestisce il click su una finestra (tutte sbloccate)
+         * Gestisce il click su una finestra
          */
         function handleDoorClick(day) {
             const doorEl = document.getElementById(`door-${day}`);
+            const status = getDayStatus(day);
+
+            // Se è bloccata (data futura oppure giorno passato non aperto)
+            if (status === 'future' || status === 'missed') {
+                doorEl.classList.remove('shake-locked');
+                void doorEl.offsetWidth;
+                doorEl.classList.add('shake-locked');
+                showLockedToast(day, status === 'missed');
+                return;
+            }
 
             // Segna come aperta e salva in localStorage
             const firstTimeOpening = !openedDays.includes(day);
@@ -945,7 +1082,7 @@
         }
 
         /**
-- Pulisce eventuali timer, animazioni o audio in esecuzione quando si chiude la modale
+         * Pulisce eventuali timer, animazioni o audio in esecuzione quando si chiude la modale
          */
         function cleanupModalEffects() {
             if (activeCountdownInterval) {
@@ -972,7 +1109,7 @@
         }
 
         /**
-- Formatta i secondi in M:SS (es. 18 -> 0:18)
+         * Formatta i secondi in M:SS (es. 18 -> 0:18)
          */
         function formatSeconds(sec) {
             if (!isFinite(sec) || sec < 0) return '0:00';
@@ -982,7 +1119,7 @@
         }
 
         /**
-- Popola e mostra la modale del regalo del giorno
+         * Popola e mostra la modale del regalo del giorno
          */
         function openGiftModal(day) {
             cleanupModalEffects();
@@ -1866,7 +2003,7 @@
         }
 
         /**
-- Logica Ruota della Fortuna su Canvas HTML5
+         * Logica Ruota della Fortuna su Canvas HTML5
          */
         function initWheel(canvas, spinBtn, resultEl, options) {
             const ctx = canvas.getContext('2d');
@@ -1954,7 +2091,7 @@
         }
 
         /**
-- Logica interattiva per il "Gratta e Vinci" touch & mouse
+         * Logica interattiva per il "Gratta e Vinci" touch & mouse
          */
         function initScratchCard(canvas) {
             const ctx = canvas.getContext('2d');
@@ -2019,9 +2156,9 @@
         });
 
         /**
-- ============================================================================
-- ❄️ ANIMAZIONE NEVE SOFFICE SULLO SFONDO
-- ============================================================================
+         * ============================================================================
+         * ❄️ ANIMAZIONE NEVE SOFFICE SULLO SFONDO
+         * ============================================================================
          */
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
@@ -2068,9 +2205,9 @@
         }
 
         /**
-- ============================================================================
-- ☀️🌙 GESTIONE CIELO DIURNO (06:00 - 18:00) E NOTTURNO (18:00 - 06:00) + OVERRIDE MANUALE
-- ============================================================================
+         * ============================================================================
+         * ☀️🌙 GESTIONE CIELO DIURNO (06:00 - 18:00) E NOTTURNO (18:00 - 06:00) + OVERRIDE MANUALE
+         * ============================================================================
          */
         let manualSkyMode = null;
 
@@ -2161,14 +2298,25 @@
         // Avvio iniziale
         window.onload = () => {
             updateSkyCelestial();
+            let lastHour = new Date().getHours();
             let lastDate = new Date().getDate();
 
             setInterval(() => {
                 updateSkyCelestial();
                 const now = new Date();
-                if (now.getDate() !== lastDate) {
+                const dayChanged = now.getDate() !== lastDate;
+                const todayReqHour = now.getMonth() === 11 ? UNLOCK_HOURS[now.getDate()] : undefined;
+                const isSpecialHourReached = (
+                    todayReqHour !== undefined &&
+                    lastHour < todayReqHour &&
+                    now.getHours() >= todayReqHour
+                );
+
+                if (dayChanged || isSpecialHourReached) {
                     renderCalendar();
                 }
+
+                lastHour = now.getHours();
                 lastDate = now.getDate();
             }, 60000);
 
