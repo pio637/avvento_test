@@ -123,6 +123,17 @@
             padding: 2px;
             border-radius: 1.5rem;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(230, 184, 92, 0.2);
+            max-height: 88dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Area scrollabile interna della modale */
+        .modal-scroll-area {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            max-height: calc(88dvh - 4px);
         }
 
         /* Struttura 3D della singola FINESTRA della casa */
@@ -218,7 +229,7 @@
             box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.2);
         }
 
-        /* Animazione scuotimento delicato */
+        /* Animazione scuotimento delicato se la finestra è chiusa a chiave o congelata */
         @keyframes gentleShake {
             0%, 100% { transform: rotate(0deg); }
             25% { transform: rotate(-3deg) scale(1.02); }
@@ -335,12 +346,54 @@
             animation: diceRollAnim 0.45s ease-in-out infinite;
         }
 
+        /* ============================================================================
+           🌌 STILI PER "CIELO STELLATO DEI RICORDI" (23 Dicembre)
+           ============================================================================ */
+        @keyframes starPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.78; }
+            50% { transform: translate(-50%, -50%) scale(1.22); opacity: 1; }
+        }
+        .sky-star-btn {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            animation: starPulse 2.2s ease-in-out infinite;
+            transition: all 0.35s ease;
+        }
+        .sky-star-btn.is-lit {
+            animation: none;
+            transform: translate(-50%, -50%) scale(1.12);
+        }
+        .constellation-line {
+            stroke-dasharray: 260;
+            stroke-dashoffset: 260;
+            animation: drawStarLine 0.8s ease forwards;
+        }
+        @keyframes drawStarLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ============================================================================
+           🔮 STILI PER "LA SFERA DI NEVE MAGICA" (24 Dicembre)
+           ============================================================================ */
+        @keyframes globeShakeAnim {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-6deg) scale(1.04); }
+            50% { transform: rotate(6deg) scale(1.04); }
+            75% { transform: rotate(-4deg) scale(1.02); }
+        }
+        .globe-shaking {
+            animation: globeShakeAnim 0.35s ease-in-out;
+        }
+        .globe-glass-reflection {
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 32%, transparent 65%);
+        }
+
         /* Custom scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
         ::-webkit-scrollbar-track {
-            background: #091124;
+            background: rgba(9, 17, 36, 0.5);
         }
         ::-webkit-scrollbar-thumb {
             background: #2D5A4C;
@@ -393,7 +446,7 @@
             </div>
         </header>
 
-        <!-- Toast / Messaggio informativo -->
+        <!-- Toast / Messaggio dolce e giocoso quando si clicca una finestra futura o congelata -->
         <div id="grinch-toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4">
             <div class="bg-[#111E32]/95 backdrop-blur-md border border-[#E6B85C]/50 text-slate-100 px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
                 <span class="text-xl shrink-0">❄️</span>
@@ -459,29 +512,29 @@
         </main>
     </div>
 
-    <!-- MODALE REGALO DEL GIORNO -->
-    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#060B17]/80 backdrop-blur-md">
+    <!-- MODALE REGALO DEL GIORNO (con scorrimento interno adattivo su mobile) -->
+    <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#060B17]/80 backdrop-blur-md">
         <div class="holiday-frame w-full max-w-md modal-animate">
-            <div class="bg-gradient-to-b from-[#132238] to-[#0E1829] rounded-[1.4rem] p-5 sm:p-6 relative overflow-hidden">
+            <div id="modal-scroll-container" class="modal-scroll-area bg-gradient-to-b from-[#132238] to-[#0E1829] rounded-[1.4rem] p-4 sm:p-6 relative">
                 
                 <!-- Pulsante Chiudi -->
-                <button id="close-modal-btn" aria-label="Chiudi" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-[#9E2A2B] text-slate-200 hover:text-white flex items-center justify-center text-sm transition-colors">
+                <button id="close-modal-btn" aria-label="Chiudi" class="sticky top-0 float-right z-30 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-[#9E2A2B] border border-white/15 text-slate-200 hover:text-white flex items-center justify-center text-sm transition-colors shadow-md">
                     ✕
                 </button>
 
                 <!-- Badge Giorno -->
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2D5A4C]/40 border border-[#74A892]/40 text-[#A3D1BE] text-xs font-semibold mb-3">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2D5A4C]/40 border border-[#74A892]/40 text-[#A3D1BE] text-xs font-semibold mb-2.5">
                     <span>✨</span>
                     <span id="modal-day-badge">1 Dicembre</span>
                 </div>
 
                 <!-- Titolo Regalo -->
-                <h2 id="modal-title" class="font-holiday text-3xl sm:text-4xl font-bold text-[#F5E6C8] mb-3 leading-tight">
+                <h2 id="modal-title" class="font-holiday text-2xl sm:text-4xl font-bold text-[#F5E6C8] mb-2.5 leading-tight pr-6">
                     Titolo del Regalo
                 </h2>
 
-                <!-- Contenuto Dinamico (Testo, Coupon, Gratta & Vinci, Quiz, Carte, Dado, Capsula, MP3) -->
-                <div id="modal-body" class="text-slate-200 text-sm sm:text-base space-y-4">
+                <!-- Contenuto Dinamico -->
+                <div id="modal-body" class="text-slate-200 text-sm sm:text-base space-y-3.5">
                     <!-- Inserito dinamicamente da JS -->
                 </div>
 
@@ -494,7 +547,7 @@
                 </div>
 
                 <!-- Footer Modale -->
-                <div class="mt-4 pt-4 border-t border-white/10 flex justify-end">
+                <div class="mt-4 pt-3.5 border-t border-white/10 flex justify-end">
                     <button id="modal-done-btn" class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-[#2D5A4C] to-[#3B7361] hover:brightness-110 border border-[#74A892]/30 text-white font-semibold shadow-lg transition-all active:scale-95">
                         Custodisci questo ricordo ✨
                     </button>
@@ -505,12 +558,12 @@
 
     <script>
         /**
-- ============================================================================
-- 🎁 ELENCO DEI 24 REGALI PERSONALIZZABILI
-- Tipi disponibili: 'coupon', 'wheel', 'scratch', 'secret', 'quiz', 'challenge',
--                   'audio', 'clue', 'letter', 'photo', 'countdown', 'link',
--                   'cards', 'dice', 'capsule', 'note'
-- ============================================================================
+         * ============================================================================
+         * 🎁 ELENCO DEI 24 REGALI PERSONALIZZABILI
+         * Tipi disponibili: 'coupon', 'wheel', 'scratch', 'secret', 'quiz', 'challenge',
+         *                   'audio', 'clue', 'letter', 'photo', 'countdown', 'link',
+         *                   'cards', 'dice', 'capsule', 'constellation', 'snowglobe', 'note'
+         * ============================================================================
          */
         const gifts = [
             {
@@ -613,8 +666,8 @@
                 title: 'Scegli una Carta 🃏',
                 message: 'Davanti a te ci sono tre carte coperte: toccane una sola per scoprire il tuo premio di oggi!',
                 cards: [
-                    { label: 'Carta Oro', emoji: '✨', prize: '🥐 Colazione o dolce al bar offerto da me!' },
-                    { label: 'Carta Verde', emoji: '🎄', prize: '🎬 Stasera comandi tu: film e stuzzichini a scelta!' },
+                    { label: 'Carta Oro', emoji: '✨', prize: '🎟️ Buono "Hai ragione tu" da usare in una discussione!' },
+                    { label: 'Carta Verde', emoji: '🎄', prize: '🌅 Tramonto o passeggiata panoramica dove vuoi tu!' },
                     { label: 'Carta Rossa', emoji: '❤️', prize: '💆‍♀️ 20 minuti di grattini o massaggio extra!' }
                 ]
             },
@@ -623,7 +676,7 @@
                 type: 'clue',
                 title: 'Caccia al Tesoro',
                 message: 'Il regalo di oggi non è sul telefono:',
-                clueBox: '🔍 «lato copilota, l\'agente vuole libretto e patente»'
+                clueBox: '🔍 «L\'agente vuole patente e libretto»'
             },
             {
                 day: 14,
@@ -631,12 +684,14 @@
                 title: 'Il Dado dell’Amore 🎲',
                 message: 'Lancia il dado qui sotto e scopri quale coccola o sfida esce per noi:',
                 faces: [
-                    { emoji: '💋', label: 'Bacio sul collo' },
                     { emoji: '💆‍♀️', label: 'Grattini 15 min' },
-                    { emoji: '🍫', label: 'Dolce insieme' },
                     { emoji: '🫂', label: 'Abbraccio lungo 1 min' },
-                    { emoji: '📸', label: 'Selfie buffo insieme' },
-                    { emoji: '✨', label: 'Cosa a tua scelta' }
+                    { emoji: '✨', label: 'Cosa a tua scelta' },
+                    { emoji: '💆‍♀️', label: 'Massaggio 10 min' },
+                    { emoji: '💋', label: '10 baci dove vuoi tu' },
+                    { emoji: '👑', label: 'Un tuo desiderio subito' },
+                    { emoji: '🍕', label: 'Pizza o sushi' },
+                    { emoji: '🤳', label: 'Foto insieme da stampare' },
                 ]
             },
             {
@@ -674,21 +729,20 @@
             {
                 day: 19,
                 type: 'capsule',
-                title: 'Capsula del Tempo ⏳',
+                title: 'Capsula del tempo ⏳',
                 message: 'Scrivi un desiderio, un posto dove vorresti andare o una promessa per noi nel 2027 e sigillala:',
-                placeholder: 'Es. Voglio fare un weekend fuori insieme o provare quel ristorante...'
             },
             {
                 day: 20,
                 type: 'clue',
-                title: 'Controlla la Borsa!',
+                title: 'Controlla la borsa!',
                 message: 'Qualcuno ha lasciato un piccolo extra in giro...',
                 clueBox: '🎁 «Guarda nella tasca interna della tua borsa o dello zaino: c’è qualcosa di buono!»'
             },
             {
                 day: 21,
                 type: 'letter',
-                title: '3 Cose al Volo',
+                title: '3 cose al volo',
                 letterText: '1. Sai sempre farmi ridere anche quando sono stanco.\n2. Con te non ci si annoia mai.\n3. Sei la persona migliore che potessi incontrare.\n\nManca poco a Natale! 🎄'
             },
             {
@@ -700,45 +754,79 @@
             },
             {
                 day: 23,
-                type: 'audio',
-                title: 'Vigilia alle Porte',
-                message: 'Alza il volume per l’ultimo vocale prima del 24:',
-                audioTitle: 'Messaggio del 23 Dicembre 🎧',
-                audioUrl: 'vocale23.mp3',
-                duration: '0:22',
-                transcript: '«Domani si apre l’ultima finestra! Preparati perché abbiamo ancora un sacco di cose belle da fare insieme.»'
+                type: 'constellation',
+                title: 'La notte stellata✨',
+                message: 'Siamo a un passo dal 24! Tocca tutte e 5 le stelle nel cielo per collegare i nostri ricordi:',
+                stars: [
+                    { word: 'Agosto',  x: 50, y: 36 },
+                    { word: 'pattinaggio',  x: 24, y: 24 },
+                    { word: 'Noi',     x: 20, y: 56 },
+                    { word: 'cavalli',   x: 50, y: 78 },
+                    { word: 'scivoli', x: 80, y: 56 }
+                ],
+                letterLines: [
+                    'Ventitré giorni sono volati insieme.',
+                    'Ogni stella qui sopra racconta un pezzo bello di noi.',
+                    'Manca solo un giorno alla Vigilia… preparati per domani! ✨❤️'
+                ],
+                finalRevealTitle: '✨ PREMIO DELL’ANTIVIGILIA ✨',
+                finalRevealText: '🍫 Dolcetto o cioccolata calda della serata offerta da me per prepararci alla Vigilia di domani!'
             },
             {
                 day: 24,
-                type: 'coupon',
-                title: 'Buona Vigilia! 🎄',
-                subtitle: 'ULTIMA CASELLA • 24 DICEMBRE',
-                message: 'Siamo arrivati alla fine del calendario! Ecco l’ultimo buono:',
-                couponText: '✨ Una giornata o serata organizzata interamente come vuoi tu (più un pacchetto vero che ti aspetta)! ❤️',
-                code: 'NATALE-24'
+                type: 'snowglobe',
+                title: 'La sfera di neve magica 🔮',
+                message: 'È finalmente il 24 Dicembre! Tocca o strofina la sfera di vetro per far turbinare la neve:',
+                letterLines: [
+                    'Ventiquattro finestre aperte, un piccolo pensiero ogni giorno.',
+                    'Ma la magia più bella di questo dicembre resti sempre tu.',
+                    'Buona Vigilia di Natale, Mari ❤️'
+                ],
+                finalRevealTitle: '✨ IL REGALO VERO DELLA VIGILIA ✨',
+                finalRevealText: 'Il calendario finisce qui, ma la parte più bella inizia adesso: chiedimi il tuo regalo vero appena ci vediamo! 🎄🎁❤️'
             }
         ];
 
-        // Giorni speciali
+        // Giorni speciali che si sbloccano alle 17:00
         const UNLOCK_AT_17_DAYS = [13, 20];
+
+        // Messaggi dolci e giocosi quando si prova ad aprire una finestra futura
+        const lockedDateMessages = [
+            "Non sbirciare! Nemmeno un ladro ruberebbe un regalo in anticipo... torna il {day} dicembre!",
+            "Questa sorpresa è ancora avvolta nella neve fino al {day} dicembre. ❄️",
+            "Ci hai provato eh? La magia dell'Avvento funziona un giorno alla volta: ci vediamo il {day} dicembre!",
+            "Troppo presto! Questa finestra si aprirà solo il {day} dicembre.",
+            "Pazienza, Mari🌙! Il regalo del {day} dicembre sta ancora prendendo forma."
+        ];
+
+        // Messaggi per le finestre scadute (non aperte nel giorno giusto)
+        const missedDateMessages = [
+            "Oh no! La finestra del {day} dicembre è ormai congelata per sempre... ogni giorno ha la sua magia irripetibile!",
+            "Troppo tardi! Il {day} dicembre è passato e il vento d'inverno ha sigillato questa finestra per sempre.",
+            "Questa finestra apparteneva solo al {day} dicembre... ormai è chiusa a chiave nel passato!"
+        ];
 
         // Chiave per salvare i progressi sul telefono
         const STORAGE_KEY = 'winter_advent_opened_v2';
         let openedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 
-        // Timer/audio attivi nella modale da pulire alla chiusura
+        // Timer/audio/animazioni attivi nella modale da pulire alla chiusura
         let activeCountdownInterval = null;
         let activeTypewriterTimeout = null;
         let activeAudioElement = null;
         let activeSimulatedAudioTimer = null;
+        let activeGlobeAnimFrame = null;
 
         // Elementi DOM
         const gridEl = document.getElementById('calendar-grid');
+        const toastEl = document.getElementById('grinch-toast');
+        const toastMsgEl = document.getElementById('grinch-toast-msg');
         const progressBar = document.getElementById('progress-bar');
         const progressText = document.getElementById('progress-text');
 
         // Elementi Modale
         const modalEl = document.getElementById('gift-modal');
+        const modalScrollContainer = document.getElementById('modal-scroll-container');
         const closeModalBtn = document.getElementById('close-modal-btn');
         const modalDoneBtn = document.getElementById('modal-done-btn');
         const modalDayBadge = document.getElementById('modal-day-badge');
@@ -746,25 +834,91 @@
         const modalBody = document.getElementById('modal-body');
 
         /**
-- Tutte le caselle (sia vecchie che nuove) sono sempre sbloccate e apribili!
+         * Helper per scorrere dolcemente la modale verso un nuovo elemento sbloccato
+         */
+        function scrollModalToElement(el) {
+            if (!modalScrollContainer || !el) return;
+            setTimeout(() => {
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
+        }
+
+        /**
+         * Controlla lo stato temporale della finestra:
+         * 'today'  -> È esattamente oggi (apribile!)
+         * 'opened' -> Già aperta nel giorno giusto
+         * 'missed' -> Giorno passato e MAI aperto (persa per sempre / congelata!)
+         * 'future' -> Giorno futuro (non ancora apribile)
          */
         function getDayStatus(day) {
             if (openedDays.includes(day)) return 'opened';
+
             const now = new Date();
-            if (now.getMonth() === 11 && now.getDate() === day) return 'today';
-            return 'unlocked';
+            const month = now.getMonth(); // 0 = Gennaio, 11 = Dicembre
+            const date = now.getDate();
+            const hour = now.getHours();
+
+            if (month === 11) {
+                if (date === day) {
+                    // I giorni 13 e 20 si sbloccano solo dalle 17:00 in poi
+                    if (UNLOCK_AT_17_DAYS.includes(day) && hour < 17) {
+                        return 'future';
+                    }
+                    return 'today';
+                }
+                if (date > day) return 'missed';
+                return 'future';
+            }
+            if (month === 0) {
+                return 'missed';
+            }
+            return 'future';
         }
 
         /**
-- Controlla se la finestra corrisponde al giorno di oggi (per evidenziarla)
+         * Controlla se la finestra corrisponde esattamente al giorno (e orario) di oggi
          */
         function isToday(day) {
             const now = new Date();
-            return now.getMonth() === 11 && now.getDate() === day;
+            if (now.getMonth() === 11 && now.getDate() === day) {
+                if (UNLOCK_AT_17_DAYS.includes(day) && now.getHours() < 17) return false;
+                return true;
+            }
+            return false;
         }
 
         /**
-- Aggiorna la barra di progresso in alto
+         * Mostra un avviso dolce e giocoso quando si clicca una finestra futura o scaduta
+         */
+        let toastTimeout;
+        function showLockedToast(day, isMissed = false) {
+            const now = new Date();
+            let formattedMsg;
+
+            // Messaggio speciale il 13 o il 20 dicembre prima delle 17:00
+            if (!isMissed && UNLOCK_AT_17_DAYS.includes(day) && now.getMonth() === 11 && now.getDate() === day && now.getHours() < 17) {
+                formattedMsg = `Quasi ci siamo! La sorpresa del <strong class="text-[#E6B85C]">${day} dicembre</strong> si sbloccherà oggi alle <strong class="text-[#E6B85C]">17:00</strong>! 🕔✨`;
+            } else {
+                const list = isMissed ? missedDateMessages : lockedDateMessages;
+                const template = list[Math.floor(Math.random() * list.length)];
+                const dayLabel = UNLOCK_AT_17_DAYS.includes(day) ? `${day} (dalle 17:00)` : `${day}`;
+                formattedMsg = template.replace('{day}', `<strong class="text-[#E6B85C]">${dayLabel}</strong>`);
+            }
+
+            toastMsgEl.innerHTML = formattedMsg;
+            
+            toastEl.classList.remove('opacity-0', '-translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', '-translate-y-4');
+            }, 3800);
+        }
+
+        /**
+         * Aggiorna la barra di progresso in alto
          */
         function updateProgress() {
             const count = openedDays.length;
@@ -774,10 +928,17 @@
         }
 
         /**
-- Genera la griglia delle 24 FINESTRE della casa in ordine cronologico 1-24
+         * Genera la griglia delle 24 FINESTRE della casa in ordine cronologico 1-24
          */
         function renderCalendar() {
             gridEl.innerHTML = '';
+
+            const now = new Date();
+            const isLocked17Today = (
+                now.getMonth() === 11 &&
+                UNLOCK_AT_17_DAYS.includes(now.getDate()) &&
+                now.getHours() < 17
+            );
 
             // Ordine cronologico consecutivo dall'1 al 24
             const doorOrder = Array.from({ length: 24 }, (_, i) => i + 1);
@@ -785,21 +946,39 @@
             doorOrder.forEach((day) => {
                 const status = getDayStatus(day);
                 const isOpened = status === 'opened';
+                const isMissed = status === 'missed';
+                const unlocked = status === 'today' || isOpened;
                 const today = isToday(day);
+                const isWaitingFor17 = (isLocked17Today && now.getDate() === day && !isOpened);
 
-                // Colore delle persiane: Rosso Natale per il 24, Verde Pino altrimenti
-                const shutterTheme = day === 24
-                    ? 'bg-gradient-to-b from-[#9E2A2B] to-[#6B1819] border-[#E6B85C]/60'
-                    : 'bg-gradient-to-b from-[#23483D] to-[#163028] border-[#3E7564]/50';
+                // Colore delle persiane: Ghiacciate/spente se persa, Rosso Natale per il 24, Verde Pino altrimenti
+                const shutterTheme = isMissed
+                    ? 'bg-gradient-to-b from-slate-700 to-slate-900 border-slate-500/50 opacity-80'
+                    : (day === 24
+                        ? 'bg-gradient-to-b from-[#9E2A2B] to-[#6B1819] border-[#E6B85C]/60'
+                        : 'bg-gradient-to-b from-[#23483D] to-[#163028] border-[#3E7564]/50');
 
-                const badgeStatusText = today ? 'OGGI' : 'Apri';
-                const badgeTextColor = today ? 'text-[#FBBF24]' : 'text-[#88C0A8]';
+                const badgeStatusText = today
+                    ? 'OGGI'
+                    : (isMissed
+                        ? 'PERSA 🧊'
+                        : (unlocked
+                            ? 'Apri'
+                            : (isWaitingFor17 ? '17:00' : '🔒')));
+
+                const badgeTextColor = today
+                    ? 'text-[#FBBF24]'
+                    : (isMissed
+                        ? 'text-sky-300'
+                        : (unlocked
+                            ? 'text-[#88C0A8]'
+                            : (isWaitingFor17 ? 'text-[#E6B85C]' : 'text-amber-100/70')));
 
                 const wrapper = document.createElement('div');
                 wrapper.className = 'window-container';
 
                 wrapper.innerHTML = `
-                    <div id="door-${day}" class="window-frame ${isOpened ? 'is-open' : ''} ${today && !isOpened ? 'is-today' : ''}">
+                    <div id="door-${day}" class="window-frame ${isOpened ? 'is-open' : ''} ${today && !isOpened ? 'is-today' : ''} ${isMissed ? 'grayscale-[45%]' : ''}">
                         
                         <!-- INTERNO DELLA STANZA (visibile quando le due ante si aprono) -->
                         <div class="window-interior">
@@ -812,8 +991,8 @@
                         <!-- ANTA SINISTRA DELLA FINESTRA -->
                         <div class="shutter-left ${shutterTheme} flex flex-col justify-between p-1.5 shadow-md">
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
-                            <div class="w-full h-3/5 window-glass-closed rounded-sm border border-amber-200/25 flex items-center justify-end pr-0.5">
-                                <div class="w-1 h-2.5 bg-[#E6B85C] rounded-full shadow"></div>
+                            <div class="w-full h-3/5 ${isMissed ? 'bg-slate-950/70' : 'window-glass-closed'} rounded-sm border border-amber-200/25 flex items-center justify-end pr-0.5">
+                                <div class="w-1 h-2.5 ${isMissed ? 'bg-slate-500' : 'bg-[#E6B85C]'} rounded-full shadow"></div>
                             </div>
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
                         </div>
@@ -821,16 +1000,16 @@
                         <!-- ANTA DESTRA DELLA FINESTRA -->
                         <div class="shutter-right ${shutterTheme} flex flex-col justify-between p-1.5 shadow-md">
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
-                            <div class="w-full h-3/5 window-glass-closed rounded-sm border border-amber-200/25 flex items-center justify-start pl-0.5">
-                                <div class="w-1 h-2.5 bg-[#E6B85C] rounded-full shadow"></div>
+                            <div class="w-full h-3/5 ${isMissed ? 'bg-slate-950/70' : 'window-glass-closed'} rounded-sm border border-amber-200/25 flex items-center justify-start pl-0.5">
+                                <div class="w-1 h-2.5 ${isMissed ? 'bg-slate-500' : 'bg-[#E6B85C]'} rounded-full shadow"></div>
                             </div>
                             <div class="w-full h-1.5 bg-black/25 rounded-full"></div>
                         </div>
 
                         <!-- TARGHETTA CON NUMERO AL CENTRO DELLA FINESTRA -->
                         <div class="shutter-badge absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-300 ${isOpened ? 'opacity-0' : 'opacity-100'}">
-                            <div class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-[#1A0F0A]/90 border ${day === 24 || today ? 'border-[#E6B85C]' : 'border-amber-200/40'} shadow-lg flex flex-col items-center">
-                                <span class="font-holiday text-base sm:text-2xl font-bold leading-none ${day === 24 || today ? 'text-[#FBBF24]' : 'text-[#FFF8EB]'}">
+                            <div class="px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-lg sm:rounded-xl bg-[#1A0F0A]/90 border ${isMissed ? 'border-sky-400/40' : (day === 24 || today ? 'border-[#E6B85C]' : 'border-amber-200/40')} shadow-lg flex flex-col items-center">
+                                <span class="font-holiday text-base sm:text-2xl font-bold leading-none ${isMissed ? 'text-slate-400 line-through' : (day === 24 || today ? 'text-[#FBBF24]' : 'text-[#FFF8EB]')}">
                                     ${day}
                                 </span>
                                 <span class="text-[7px] sm:text-[9px] mt-0.5 font-semibold tracking-wide ${badgeTextColor}">
@@ -844,7 +1023,7 @@
                     </div>
                 `;
 
-                // Gestione click sulla finestra (sempre apribile)
+                // Gestione click sulla finestra
                 wrapper.addEventListener('click', () => handleDoorClick(day));
                 gridEl.appendChild(wrapper);
             });
@@ -853,10 +1032,20 @@
         }
 
         /**
-- Gestisce il click su una finestra (apre qualsiasi casella vecchia o nuova)
+         * Gestisce il click su una finestra
          */
         function handleDoorClick(day) {
             const doorEl = document.getElementById(`door-${day}`);
+            const status = getDayStatus(day);
+
+            // Se è bloccata (data futura oppure giorno passato non aperto)
+            if (status === 'future' || status === 'missed') {
+                doorEl.classList.remove('shake-locked');
+                void doorEl.offsetWidth;
+                doorEl.classList.add('shake-locked');
+                showLockedToast(day, status === 'missed');
+                return;
+            }
 
             // Segna come aperta e salva in localStorage
             const firstTimeOpening = !openedDays.includes(day);
@@ -888,7 +1077,7 @@
         }
 
         /**
-- Pulisce eventuali timer o audio in esecuzione quando si chiude la modale
+         * Pulisce eventuali timer, animazioni o audio in esecuzione quando si chiude la modale
          */
         function cleanupModalEffects() {
             if (activeCountdownInterval) {
@@ -903,6 +1092,10 @@
                 clearInterval(activeSimulatedAudioTimer);
                 activeSimulatedAudioTimer = null;
             }
+            if (activeGlobeAnimFrame) {
+                cancelAnimationFrame(activeGlobeAnimFrame);
+                activeGlobeAnimFrame = null;
+            }
             if (activeAudioElement) {
                 activeAudioElement.pause();
                 activeAudioElement.currentTime = 0;
@@ -911,7 +1104,7 @@
         }
 
         /**
-- Formatta i secondi in M:SS (es. 18 -> 0:18)
+         * Formatta i secondi in M:SS (es. 18 -> 0:18)
          */
         function formatSeconds(sec) {
             if (!isFinite(sec) || sec < 0) return '0:00';
@@ -921,10 +1114,11 @@
         }
 
         /**
-- Popola e mostra la modale del regalo del giorno
+         * Popola e mostra la modale del regalo del giorno
          */
         function openGiftModal(day) {
             cleanupModalEffects();
+            if (modalScrollContainer) modalScrollContainer.scrollTop = 0;
 
             const gift = gifts.find(g => g.day === day) || {
                 day,
@@ -1012,6 +1206,7 @@
                             btn.classList.add('bg-[#2D5A4C]', 'border-[#74A892]', 'font-semibold');
                             resultBox.textContent = `✨ ${gift.rewardText}`;
                             resultBox.classList.remove('hidden');
+                            scrollModalToElement(resultBox);
                             if (typeof confetti === 'function') {
                                 confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 }, colors: ['#E6B85C', '#FFFDF7'] });
                             }
@@ -1057,8 +1252,8 @@
                 `;
 
                 const wheelCanvas = document.createElement('canvas');
-                wheelCanvas.width = 230;
-                wheelCanvas.height = 230;
+                wheelCanvas.width = 215;
+                wheelCanvas.height = 215;
                 wheelCanvas.className = 'rounded-full shadow-xl border-2 border-[#E6B85C]/70';
                 pointerWrap.appendChild(wheelCanvas);
                 wheelWrap.appendChild(pointerWrap);
@@ -1083,8 +1278,8 @@
                 secretBox.innerHTML = `
                     <p class="text-xs text-[#E6B85C] italic">${gift.hint}</p>
                     <div class="flex gap-2">
-                        <input type="text" id="secret-input" placeholder="Scrivi qui la risposta..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/20 text-white text-sm focus:outline-none focus:border-[#E6B85C]" />
-                        <button id="secret-submit" class="px-4 py-2.5 rounded-xl bg-[#9E2A2B] hover:bg-[#b53233] text-white font-semibold text-sm transition-colors">Sblocca</button>
+                        <input type="text" id="secret-input" placeholder="Scrivi qui la risposta..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-white/20 text-white text-sm focus:outline-none focus:border-[#E6B85C]" />
+                        <button id="secret-submit" class="px-4 py-2.5 rounded-xl bg-[#9E2A2B] hover:bg-[#b53233] text-white font-semibold text-sm transition-colors shrink-0">Sblocca</button>
                     </div>
                     <p id="secret-feedback" class="hidden text-xs text-rose-300"></p>
                     <div id="secret-unlocked" class="hidden p-3.5 rounded-xl bg-[#2D5A4C]/60 border border-[#74A892] text-[#F5E6C8] font-medium text-sm leading-relaxed"></div>
@@ -1106,6 +1301,7 @@
                         inputEl.disabled = true;
                         submitBtn.disabled = true;
                         submitBtn.classList.add('opacity-50');
+                        scrollModalToElement(unlockedEl);
                         if (typeof confetti === 'function') {
                             confetti({ particleCount: 50, spread: 65, origin: { y: 0.7 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
                         }
@@ -1124,7 +1320,7 @@
             // 10. LETTERA EFFETTO MACCHINA DA SCRIVERE ('letter')
             if (gift.type === 'letter') {
                 const letterBox = document.createElement('div');
-                letterBox.className = 'mt-2 p-4 sm:p-5 rounded-xl bg-[#F5E6C8]/[0.07] border border-[#E6B85C]/30 shadow-inner min-h-[150px]';
+                letterBox.className = 'mt-2 p-4 sm:p-5 rounded-xl bg-[#F5E6C8]/[0.07] border border-[#E6B85C]/30 shadow-inner min-h-[140px]';
                 
                 const textContainer = document.createElement('p');
                 textContainer.className = 'font-holiday text-xl sm:text-2xl text-[#F5E6C8] leading-relaxed whitespace-pre-line';
@@ -1361,7 +1557,6 @@
                         chosen = true;
                         cardEl.classList.add('is-flipped');
 
-                        // Attenua leggermente le altre due non scelte
                         gridCards.querySelectorAll('.flip-card').forEach((otherCard) => {
                             if (otherCard !== cardEl) {
                                 otherCard.classList.add('opacity-45', 'pointer-events-none');
@@ -1370,6 +1565,7 @@
 
                         resultBanner.innerHTML = `✨ Hai pescato la <strong>${card.label}</strong>:<br>${card.prize}`;
                         resultBanner.classList.remove('hidden');
+                        scrollModalToElement(resultBanner);
 
                         if (typeof confetti === 'function') {
                             confetti({ particleCount: 55, spread: 65, origin: { y: 0.7 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
@@ -1434,6 +1630,7 @@
 
                             diceResult.textContent = `✨ È uscito: ${finalFace.emoji} ${finalFace.label}!`;
                             diceResult.classList.remove('hidden');
+                            scrollModalToElement(diceResult);
                             rolling = false;
 
                             if (typeof confetti === 'function') {
@@ -1484,9 +1681,314 @@
                     finalTextEl.textContent = `«${text}»`;
                     formEl.classList.add('hidden');
                     sealedEl.classList.remove('hidden');
+                    scrollModalToElement(sealedEl);
 
                     if (typeof confetti === 'function') {
                         confetti({ particleCount: 60, spread: 70, origin: { y: 0.7 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
+                    }
+                });
+            }
+
+            // 17. IL CIELO STELLATO DELL'ANTIVIGILIA (23 Dicembre - 2 Fasi con auto-scroll) ('constellation')
+            if (gift.type === 'constellation') {
+                const stars = gift.stars || [];
+                const skyWrap = document.createElement('div');
+                skyWrap.className = 'mt-2.5 space-y-3';
+
+                skyWrap.innerHTML = `
+                    <!-- Fase 1: Cielo Stellato da accendere -->
+                    <div id="constellation-stage" class="relative w-full h-44 sm:h-52 rounded-2xl bg-[radial-gradient(circle_at_50%_30%,#1E3A5F_0%,#0B132B_65%,#050914_100%)] border border-[#E6B85C]/45 overflow-hidden shadow-inner select-none">
+                        <div class="absolute top-3 left-8 w-1 h-1 rounded-full bg-white/40"></div>
+                        <div class="absolute top-10 right-12 w-1 h-1 rounded-full bg-white/50"></div>
+                        <div class="absolute bottom-8 left-16 w-1 h-1 rounded-full bg-white/35"></div>
+                        <div class="absolute top-1/2 right-6 w-1 h-1 rounded-full bg-white/45"></div>
+                        <div class="absolute bottom-5 right-20 w-1 h-1 rounded-full bg-white/30"></div>
+
+                        <svg id="constellation-svg" viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+                        <div id="constellation-stars" class="absolute inset-0"></div>
+
+                        <div id="constellation-counter" class="absolute bottom-2 inset-x-0 text-center text-[11px] font-semibold text-[#E6B85C]/90 pointer-events-none">
+                            Stelle accese: 0/${stars.length} ✨
+                        </div>
+                    </div>
+
+                    <!-- Fase 2: Messaggio dell'Antivigilia & Rivelazione -->
+                    <div id="constellation-finale" class="hidden space-y-2.5">
+                        <div class="p-3.5 rounded-xl bg-[#F5E6C8]/[0.08] border border-[#E6B85C]/40 text-center">
+                            <div id="constellation-letter" class="font-holiday text-lg sm:text-xl text-[#F5E6C8] leading-snug space-y-1.5"></div>
+                        </div>
+
+                        <button id="constellation-reveal-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E6B85C] via-[#F3D078] to-[#C8963E] text-slate-950 font-bold text-sm shadow-lg hover:brightness-110 transition-all active:scale-95">
+                            ✨ Scopri il Pensiero del 23 ✨
+                        </button>
+
+                        <div id="constellation-real-box" class="hidden p-3.5 rounded-xl bg-gradient-to-br from-[#2D5A4C] to-[#1B3A30] border-2 border-[#E6B85C] text-center space-y-1 shadow-xl">
+                            <div class="text-[11px] font-bold uppercase tracking-widest text-[#E6B85C]">${gift.finalRevealTitle || 'ANTIVIGILIA'}</div>
+                            <p class="text-sm font-semibold text-white leading-relaxed">${gift.finalRevealText}</p>
+                        </div>
+                    </div>
+                `;
+
+                modalBody.appendChild(skyWrap);
+
+                const svgEl = skyWrap.querySelector('#constellation-svg');
+                const starsContainer = skyWrap.querySelector('#constellation-stars');
+                const counterEl = skyWrap.querySelector('#constellation-counter');
+                const finaleEl = skyWrap.querySelector('#constellation-finale');
+                const letterEl = skyWrap.querySelector('#constellation-letter');
+                const revealBtn = skyWrap.querySelector('#constellation-reveal-btn');
+                const realBox = skyWrap.querySelector('#constellation-real-box');
+
+                let litStars = [];
+                let completed = false;
+
+                stars.forEach((star, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'sky-star-btn flex flex-col items-center focus:outline-none';
+                    btn.style.left = `${star.x}%`;
+                    btn.style.top = `${star.y}%`;
+                    btn.style.animationDelay = `${(idx * 0.35).toFixed(2)}s`;
+
+                    btn.innerHTML = `
+                        <span class="star-icon text-2xl sm:text-3xl drop-shadow-[0_0_8px_rgba(255,255,255,0.6)] transition-transform">☆</span>
+                        <span class="star-word hidden mt-0.5 px-2 py-0.5 rounded-full bg-[#111E32]/90 border border-[#E6B85C]/60 text-[10px] font-bold text-[#F5E6C8] shadow">
+                            ${star.word}
+                        </span>
+                    `;
+
+                    btn.addEventListener('click', () => {
+                        if (btn.classList.contains('is-lit') || completed) return;
+                        btn.classList.add('is-lit');
+
+                        const iconEl = btn.querySelector('.star-icon');
+                        const wordEl = btn.querySelector('.star-word');
+                        iconEl.textContent = '⭐';
+                        iconEl.classList.add('drop-shadow-[0_0_14px_rgba(230,184,92,0.95)]');
+                        wordEl.classList.remove('hidden');
+
+                        if (litStars.length > 0) {
+                            const prev = litStars[litStars.length - 1];
+                            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                            line.setAttribute('x1', prev.x);
+                            line.setAttribute('y1', prev.y);
+                            line.setAttribute('x2', star.x);
+                            line.setAttribute('y2', star.y);
+                            line.setAttribute('stroke', '#E6B85C');
+                            line.setAttribute('stroke-width', '0.7');
+                            line.setAttribute('stroke-opacity', '0.85');
+                            line.classList.add('constellation-line');
+                            svgEl.appendChild(line);
+                        }
+
+                        litStars.push(star);
+                        counterEl.textContent = `Stelle accese: ${litStars.length}/${stars.length} ✨`;
+
+                        if (typeof confetti === 'function') {
+                            confetti({ particleCount: 25, spread: 45, origin: { y: 0.6 }, colors: ['#E6B85C', '#FFFDF7'] });
+                        }
+
+                        if (litStars.length === stars.length) {
+                            completed = true;
+                            counterEl.textContent = '✨ Costellazione completata! ✨';
+
+                            if (typeof confetti === 'function') {
+                                confetti({ particleCount: 95, spread: 90, origin: { y: 0.55 }, colors: ['#E6B85C', '#FFFDF7', '#74A892', '#9E2A2B'] });
+                            }
+
+                            setTimeout(() => {
+                                finaleEl.classList.remove('hidden');
+                                scrollModalToElement(finaleEl);
+                                const lines = gift.letterLines || [];
+                                lines.forEach((line, i) => {
+                                    setTimeout(() => {
+                                        const p = document.createElement('p');
+                                        p.textContent = line;
+                                        p.className = 'opacity-0 transition-opacity duration-700';
+                                        letterEl.appendChild(p);
+                                        requestAnimationFrame(() => p.classList.remove('opacity-0'));
+                                        scrollModalToElement(revealBtn);
+                                    }, i * 650);
+                                });
+                            }, 550);
+                        }
+                    });
+
+                    starsContainer.appendChild(btn);
+                });
+
+                revealBtn.addEventListener('click', () => {
+                    revealBtn.classList.add('hidden');
+                    realBox.classList.remove('hidden');
+                    scrollModalToElement(realBox);
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 110, spread: 100, origin: { y: 0.65 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
+                    }
+                });
+            }
+
+            // 18. LA SFERA DI NEVE MAGICA (24 Dicembre - 2 Fasi con auto-scroll) ('snowglobe')
+            if (gift.type === 'snowglobe') {
+                const globeWrap = document.createElement('div');
+                globeWrap.className = 'mt-2.5 flex flex-col items-center space-y-3';
+
+                globeWrap.innerHTML = `
+                    <!-- Fase 1: Sfera di Cristallo con Neve Interattiva -->
+                    <div id="snowglobe-stage" class="flex flex-col items-center select-none">
+                        <div id="snowglobe-sphere" class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full border-4 border-[#E6B85C]/75 bg-[radial-gradient(circle_at_50%_35%,#1E3A5F_0%,#0F223D_65%,#071021_100%)] shadow-[0_0_30px_rgba(116,168,146,0.25)] overflow-hidden cursor-pointer touch-none flex items-end justify-center transition-shadow duration-500">
+                            
+                            <div id="globe-inner-glow" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(251,191,36,0.55)_0%,transparent_70%)] opacity-15 transition-opacity duration-300 pointer-events-none"></div>
+
+                            <div class="relative z-10 flex flex-col items-center mb-2.5 pointer-events-none">
+                                <div class="flex items-end gap-1">
+                                    <span class="text-2xl sm:text-3xl drop-shadow">🎄</span>
+                                    <span class="text-2xl sm:text-3xl drop-shadow">🏡</span>
+                                    <span class="text-xl sm:text-2xl drop-shadow">⛄</span>
+                                </div>
+                            </div>
+
+                            <div class="absolute -bottom-3 inset-x-0 h-7 bg-gradient-to-b from-white to-slate-200 rounded-t-[100%] pointer-events-none"></div>
+
+                            <canvas id="globe-snow-canvas" width="176" height="176" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+                            <div class="absolute inset-0 rounded-full globe-glass-reflection pointer-events-none z-30"></div>
+                        </div>
+
+                        <div class="-mt-2.5 w-32 h-6 rounded-t-xl rounded-b-lg bg-gradient-to-r from-[#3B2316] via-[#5C3A24] to-[#3B2316] border-2 border-[#E6B85C]/75 shadow-lg flex items-center justify-center z-20">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-[#F5E6C8]">24 Dicembre</span>
+                        </div>
+
+                        <div class="mt-2.5 w-44 space-y-1 text-center">
+                            <div class="w-full h-2 bg-slate-900/80 rounded-full overflow-hidden border border-white/15">
+                                <div id="globe-charge-bar" class="h-full bg-gradient-to-r from-[#74A892] via-[#E6B85C] to-[#FFFDF7] transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p id="globe-hint" class="text-xs font-semibold text-[#E6B85C] animate-pulse">
+                                👆 Tocca o strofina la sfera (0%)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fase 2: Dedica della Vigilia & Rivelazione Finale -->
+                    <div id="snowglobe-finale" class="hidden w-full space-y-2.5">
+                        <div class="p-3.5 rounded-xl bg-[#F5E6C8]/[0.08] border border-[#E6B85C]/40 text-center">
+                            <div id="snowglobe-letter" class="font-holiday text-lg sm:text-xl text-[#F5E6C8] leading-snug space-y-1.5"></div>
+                        </div>
+
+                        <button id="snowglobe-reveal-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E6B85C] via-[#F3D078] to-[#C8963E] text-slate-950 font-bold text-sm shadow-lg hover:brightness-110 transition-all active:scale-95">
+                            ✨ Scopri il Regalo della Vigilia ✨
+                        </button>
+
+                        <div id="snowglobe-real-box" class="hidden p-3.5 rounded-xl bg-gradient-to-br from-[#2D5A4C] to-[#1B3A30] border-2 border-[#E6B85C] text-center space-y-1 shadow-xl">
+                            <div class="text-[11px] font-bold uppercase tracking-widest text-[#E6B85C]">${gift.finalRevealTitle || 'BUONA VIGILIA'}</div>
+                            <p class="text-sm font-semibold text-white leading-relaxed">${gift.finalRevealText}</p>
+                        </div>
+                    </div>
+                `;
+
+                modalBody.appendChild(globeWrap);
+
+                const sphereEl = globeWrap.querySelector('#snowglobe-sphere');
+                const innerGlow = globeWrap.querySelector('#globe-inner-glow');
+                const gCanvas = globeWrap.querySelector('#globe-snow-canvas');
+                const gCtx = gCanvas.getContext('2d');
+                const chargeBar = globeWrap.querySelector('#globe-charge-bar');
+                const hintEl = globeWrap.querySelector('#globe-hint');
+                const finaleEl = globeWrap.querySelector('#snowglobe-finale');
+                const letterEl = globeWrap.querySelector('#snowglobe-letter');
+                const revealBtn = globeWrap.querySelector('#snowglobe-reveal-btn');
+                const realBox = globeWrap.querySelector('#snowglobe-real-box');
+
+                const gFlakes = Array.from({ length: 44 }, () => ({
+                    x: Math.random() * 176,
+                    y: Math.random() * 176,
+                    r: Math.random() * 2.2 + 1,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: Math.random() * 0.6 + 0.2
+                }));
+
+                let swirlSpeed = 0.4;
+                let charge = 0;
+                let unlocked = false;
+
+                function animateGlobeSnow() {
+                    gCtx.clearRect(0, 0, 176, 176);
+                    gFlakes.forEach(f => {
+                        gCtx.beginPath();
+                        gCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        gCtx.fillStyle = unlocked ? 'rgba(254, 243, 199, 0.92)' : 'rgba(255, 255, 255, 0.85)';
+                        gCtx.fill();
+
+                        const dx = f.x - 88;
+                        const dy = f.y - 88;
+                        f.x += f.vx - dy * 0.012 * swirlSpeed;
+                        f.y += f.vy + dx * 0.012 * swirlSpeed;
+
+                        if (f.y > 172) f.y = 6;
+                        if (f.y < 4) f.y = 170;
+                        if (f.x > 172) f.x = 6;
+                        if (f.x < 4) f.x = 170;
+                    });
+                    swirlSpeed = Math.max(0.4, swirlSpeed * 0.97);
+                    activeGlobeAnimFrame = requestAnimationFrame(animateGlobeSnow);
+                }
+                animateGlobeSnow();
+
+                function boostGlobe(amount) {
+                    if (unlocked) return;
+                    swirlSpeed = 5.5;
+                    charge = Math.min(100, charge + amount);
+                    chargeBar.style.width = `${charge}%`;
+                    innerGlow.style.opacity = `${0.15 + (charge / 100) * 0.85}`;
+                    sphereEl.style.boxShadow = `0 0 ${25 + charge * 0.35}px rgba(230, 184, 92, ${0.25 + (charge / 100) * 0.65})`;
+                    hintEl.textContent = `❄️ Neve in tempesta! Magia al ${Math.round(charge)}%`;
+
+                    if (charge >= 100) {
+                        unlocked = true;
+                        hintEl.textContent = '✨ Magia della Vigilia completata! ✨';
+                        hintEl.classList.remove('animate-pulse');
+
+                        if (typeof confetti === 'function') {
+                            confetti({ particleCount: 95, spread: 90, origin: { y: 0.55 }, colors: ['#E6B85C', '#FFFDF7', '#74A892', '#9E2A2B'] });
+                        }
+
+                        setTimeout(() => {
+                            finaleEl.classList.remove('hidden');
+                            scrollModalToElement(finaleEl);
+                            const lines = gift.letterLines || [];
+                            lines.forEach((line, i) => {
+                                setTimeout(() => {
+                                    const p = document.createElement('p');
+                                    p.textContent = line;
+                                    p.className = 'opacity-0 transition-opacity duration-700';
+                                    letterEl.appendChild(p);
+                                    requestAnimationFrame(() => p.classList.remove('opacity-0'));
+                                    scrollModalToElement(revealBtn);
+                                }, i * 650);
+                            });
+                        }, 450);
+                    }
+                }
+
+                sphereEl.addEventListener('click', () => {
+                    sphereEl.classList.remove('globe-shaking');
+                    void sphereEl.offsetWidth;
+                    sphereEl.classList.add('globe-shaking');
+                    boostGlobe(20);
+                });
+
+                let isRubbing = false;
+                sphereEl.addEventListener('pointerdown', () => { isRubbing = true; });
+                window.addEventListener('pointerup', () => { isRubbing = false; });
+                sphereEl.addEventListener('pointermove', () => {
+                    if (isRubbing) boostGlobe(2.5);
+                });
+
+                revealBtn.addEventListener('click', () => {
+                    revealBtn.classList.add('hidden');
+                    realBox.classList.remove('hidden');
+                    scrollModalToElement(realBox);
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 110, spread: 100, origin: { y: 0.65 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
                     }
                 });
             }
@@ -1496,7 +1998,7 @@
         }
 
         /**
-- Logica Ruota della Fortuna su Canvas HTML5
+         * Logica Ruota della Fortuna su Canvas HTML5
          */
         function initWheel(canvas, spinBtn, resultEl, options) {
             const ctx = canvas.getContext('2d');
@@ -1524,20 +2026,18 @@
                     ctx.lineWidth = 1.5;
                     ctx.stroke();
 
-                    // Testo dello spicchio
                     ctx.save();
                     ctx.translate(radius, radius);
                     ctx.rotate(startAngle + arc / 2);
                     ctx.textAlign = 'right';
                     ctx.fillStyle = '#FFFDF7';
-                    ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText(options[i], radius - 14, 4);
+                    ctx.font = '600 10.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(options[i], radius - 12, 4);
                     ctx.restore();
                 }
 
-                // Centro dorato
                 ctx.beginPath();
-                ctx.arc(radius, radius, 14, 0, 2 * Math.PI);
+                ctx.arc(radius, radius, 13, 0, 2 * Math.PI);
                 ctx.fillStyle = '#E6B85C';
                 ctx.fill();
             }
@@ -1560,7 +2060,6 @@
                 function animateSpin(now) {
                     const elapsed = now - startTime;
                     const progress = Math.min(elapsed / duration, 1);
-                    // Ease-out cubico
                     const ease = 1 - Math.pow(1 - progress, 3);
                     currentAngle = startAngle + (targetAngle - startAngle) * ease;
                     drawWheel(currentAngle);
@@ -1569,12 +2068,12 @@
                         requestAnimationFrame(animateSpin);
                     } else {
                         isSpinning = false;
-                        // Calcola lo spicchio puntato dall'indicatore in alto (-PI/2)
                         const normalizedAngle = (2 * Math.PI - ((currentAngle + Math.PI / 2) % (2 * Math.PI))) % (2 * Math.PI);
                         const winningIndex = Math.floor(normalizedAngle / arc) % numSlices;
 
                         resultEl.textContent = `✨ È uscito: ${options[winningIndex]}!`;
                         resultEl.classList.remove('hidden');
+                        scrollModalToElement(resultEl);
 
                         if (typeof confetti === 'function') {
                             confetti({ particleCount: 50, spread: 65, origin: { y: 0.7 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
@@ -1587,7 +2086,7 @@
         }
 
         /**
-- Logica interattiva per il "Gratta e Vinci" touch & mouse
+         * Logica interattiva per il "Gratta e Vinci" touch & mouse
          */
         function initScratchCard(canvas) {
             const ctx = canvas.getContext('2d');
@@ -1595,7 +2094,6 @@
             canvas.width = rect.width || 300;
             canvas.height = rect.height || 128;
 
-            // Patina ghiacciata/argentata da grattare
             const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
             gradient.addColorStop(0, '#CBD5E1');
             gradient.addColorStop(0.5, '#94A3B8');
@@ -1603,7 +2101,6 @@
             ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Testo guida sopra la patina
             ctx.fillStyle = '#0F172A';
             ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
             ctx.textAlign = 'center';
@@ -1654,9 +2151,9 @@
         });
 
         /**
-- ============================================================================
-- ❄️ ANIMAZIONE NEVE SOFFICE SULLO SFONDO
-- ============================================================================
+         * ============================================================================
+         * ❄️ ANIMAZIONE NEVE SOFFICE SULLO SFONDO
+         * ============================================================================
          */
         const snowCanvas = document.getElementById('snow-canvas');
         const snowCtx = snowCanvas.getContext('2d');
@@ -1703,11 +2200,11 @@
         }
 
         /**
-- ============================================================================
-- ☀️🌙 GESTIONE CIELO DIURNO (06:00 - 18:00) E NOTTURNO (18:00 - 06:00) + OVERRIDE MANUALE
-- ============================================================================
+         * ============================================================================
+         * ☀️🌙 GESTIONE CIELO DIURNO (06:00 - 18:00) E NOTTURNO (18:00 - 06:00) + OVERRIDE MANUALE
+         * ============================================================================
          */
-        let manualSkyMode = null; // null = automatico in base all'ora, 'day' = giorno, 'night' = notte
+        let manualSkyMode = null;
 
         function updateSkyCelestial() {
             const skyEl = document.getElementById('sky-celestial');
@@ -1726,7 +2223,6 @@
                 if (auroraEl) {
                     auroraEl.style.background = 'radial-gradient(ellipse at center, rgba(253, 224, 71, 0.25) 0%, rgba(147, 197, 253, 0.15) 50%, transparent 75%)';
                 }
-                // Sole invernale luminoso con raggi dorati
                 skyEl.innerHTML = `
                     <div class="relative flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24" title="Buona giornata! ☀️">
                         <div class="absolute inset-0 rounded-full bg-amber-300/35 blur-xl"></div>
@@ -1738,7 +2234,6 @@
                                     <stop offset="100%" stop-color="#EA580C"/>
                                 </radialGradient>
                             </defs>
-                            <!-- Raggi solari -->
                             <g stroke="#FDE047" stroke-width="4" stroke-linecap="round">
                                 <line x1="50" y1="6" x2="50" y2="16"/>
                                 <line x1="50" y1="84" x2="50" y2="94"/>
@@ -1760,7 +2255,6 @@
                 if (auroraEl) {
                     auroraEl.style.background = 'radial-gradient(ellipse at center, rgba(116, 168, 146, 0.16) 0%, rgba(230, 184, 92, 0.06) 45%, transparent 75%)';
                 }
-                // Mezzaluna dorata con stelline notturne
                 skyEl.innerHTML = `
                     <div class="relative flex items-center justify-center w-16 h-16 sm:w-24 sm:h-24" title="Buona serata! 🌙">
                         <div class="absolute inset-1 rounded-full bg-[#E6B85C]/20 blur-xl"></div>
@@ -1772,9 +2266,7 @@
                                     <stop offset="100%" stop-color="#D97706"/>
                                 </linearGradient>
                             </defs>
-                            <!-- Mezzaluna -->
                             <path d="M 62 16 A 34 34 0 1 0 84 72 A 28 28 0 1 1 62 16 Z" fill="url(#moonGrad)"/>
-                            <!-- Stelline vicine -->
                             <circle cx="76" cy="28" r="2.2" fill="#FEF9C3"/>
                             <circle cx="86" cy="44" r="1.6" fill="#FDE68A"/>
                             <circle cx="66" cy="46" r="1.4" fill="#FFFBEB"/>
@@ -1784,7 +2276,6 @@
             }
         }
 
-        // Click sul pulsante in alto a destra per alternare Giorno/Notte manualmente
         const skyToggleBtn = document.getElementById('sky-toggle-btn');
         if (skyToggleBtn) {
             skyToggleBtn.addEventListener('click', () => {
@@ -1802,14 +2293,25 @@
         // Avvio iniziale
         window.onload = () => {
             updateSkyCelestial();
+            let lastHour = new Date().getHours();
             let lastDate = new Date().getDate();
 
             setInterval(() => {
                 updateSkyCelestial();
                 const now = new Date();
-                if (now.getDate() !== lastDate) {
+                const dayChanged = now.getDate() !== lastDate;
+                const isSpecialAt17 = (
+                    now.getMonth() === 11 &&
+                    UNLOCK_AT_17_DAYS.includes(now.getDate()) &&
+                    lastHour < 17 &&
+                    now.getHours() >= 17
+                );
+
+                if (dayChanged || isSpecialAt17) {
                     renderCalendar();
                 }
+
+                lastHour = now.getHours();
                 lastDate = now.getDate();
             }, 60000);
 
