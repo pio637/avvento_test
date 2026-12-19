@@ -718,10 +718,9 @@
                 secretPrize: '🍔 Cena fuori nel tuo posto preferito offerta interamente da me!'
             },
             {
-                
                 day: 18,
                 type: 'waxseal',
-                title: 'Posta per Te',
+                title: 'Posta per Te 💌',
                 message: 'C’è una lettera sigillata per il 18 dicembre. Tocca il sigillo di ceralacca per aprirla:',
                 sealText: 'M',
                 letterTitle: 'INVITO SUL GHIACCIO ⛸️✨',
@@ -729,13 +728,13 @@
                 footerNote: 'Offro io • 18 Dicembre'
             },
             {
-                day: 20,
+                day: 19,
                 type: 'capsule',
                 title: 'Capsula del tempo ⏳',
                 message: 'Scrivi un desiderio, un posto dove vorresti andare o una promessa per noi nel 2027 e sigillala:',
             },
             {
-                day: 19,
+                day: 20,
                 type: 'puzzle',
                 title: 'Ricomponi lo Scatto 🧩',
                 message: 'Tocca due tessere per scambiarle di posto finché non torna la foto intera:',
@@ -743,7 +742,7 @@
                 gridSize: 4, // 4 = 16 pezzi (puoi mettere 3, 4, 5...)
                 winText: 'Ce l’abbiamo fatta! ❤️'
             },
-           {
+            {
                 day: 21,
                 type: 'polaroid_stack',
                 title: 'Rullino di Noi 🎞️',
@@ -1655,7 +1654,6 @@
                 });
             }
 
-            // 16. CAPSULA DEL TEMPO ('capsule')
             // 16. CAPSULA DEL TEMPO ('capsule') - con salvataggio permanente in localStorage
             if (gift.type === 'capsule') {
                 const capStorageKey = `winter_advent_capsule_${day}`;
@@ -2076,7 +2074,6 @@
                 });
             }
 
-            // 20. MINI-STORIE / 3 SCHEDE DA SCORRERE ('stories')
             // 20. MAZZO DI POLAROID CON SVILUPPO RULLINO ('polaroid_stack')
             if (gift.type === 'polaroid_stack') {
                 const photos = gift.photos || [];
@@ -2201,7 +2198,6 @@
                 modalBody.appendChild(stackWrap);
             }
 
-            // 21. MINI PUZZLE 3x3 ('puzzle')
             // 21. MINI PUZZLE DINAMICO ('puzzle') - es. 3x3, 4x4, 5x5
             if (gift.type === 'puzzle') {
                 const size = gift.gridSize || 4; // Default 4x4 = 16 pezzi
@@ -2322,7 +2318,7 @@
                 puzzleWrap.appendChild(shuffleBtn);
                 modalBody.appendChild(puzzleWrap);
             }
-
+            
             modalEl.classList.remove('hidden');
             modalEl.classList.add('flex');
         }
