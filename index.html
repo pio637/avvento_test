@@ -400,6 +400,1566 @@
             border-radius: 999px;
         }
     </style>
+
+    <!-- ========================================================================
+         🌌 PAGINA SEGRETA DEL 25 DICEMBRE — EDIZIONE CINEMA (nello stesso file)
+         ======================================================================== -->
+    <style>
+        @keyframes b25Float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes b25OrbitSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes b25OrbitSpinRev {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes b25PortalGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(230, 184, 92, 0.28), 0 10px 28px rgba(0, 0, 0, 0.45); }
+            50% { box-shadow: 0 0 36px rgba(230, 184, 92, 0.65), 0 10px 28px rgba(0, 0, 0, 0.55); }
+        }
+        @keyframes b25Implode {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+            45% { transform: scale(0.76) rotate(-4deg); opacity: 1; filter: brightness(2.2); }
+            100% { transform: scale(2.1) rotate(2deg); opacity: 0; filter: brightness(3); }
+        }
+        @keyframes b25ShakeMicro {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 1px); }
+            50% { transform: translate(2px, -1px); }
+            75% { transform: translate(-1px, -2px); }
+        }
+        @keyframes b25ShimmerLine {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .b25-float { animation: b25Float 4.6s ease-in-out infinite; }
+        .b25-orbit-cw { animation: b25OrbitSpin 26s linear infinite; }
+        .b25-orbit-ccw { animation: b25OrbitSpinRev 19s linear infinite; }
+        .b25-portal-btn { animation: b25PortalGlow 2.8s ease-in-out infinite; }
+        .b25-implode { animation: b25Implode 0.48s cubic-bezier(0.32, 0, 0.67, 0) forwards !important; }
+        .b25-charging-shake { animation: b25ShakeMicro 0.14s linear infinite; }
+
+        .b25-monolith-locked {
+            background: linear-gradient(155deg, rgba(16, 24, 42, 0.92) 0%, rgba(6, 10, 20, 0.95) 60%, rgba(15, 23, 38, 0.92) 100%);
+            border: 1.5px solid rgba(230, 184, 92, 0.38);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 0 42px rgba(230, 184, 92, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+        .b25-monolith-ready {
+            background: linear-gradient(145deg, rgba(38, 27, 13, 0.92) 0%, rgba(13, 18, 30, 0.92) 48%, rgba(20, 44, 39, 0.92) 100%);
+            border: 1.5px solid rgba(230, 184, 92, 0.85);
+            box-shadow: 0 0 55px rgba(230, 184, 92, 0.35), 0 0 110px rgba(116, 168, 146, 0.16), 0 28px 65px rgba(0, 0, 0, 0.85), inset 0 0 48px rgba(230, 184, 92, 0.22), inset 0 1px 0 rgba(255, 248, 235, 0.38);
+        }
+        .b25-glass-card {
+            background: linear-gradient(160deg, rgba(16, 26, 46, 0.62) 0%, rgba(7, 12, 24, 0.72) 100%);
+            border: 1px solid rgba(230, 184, 92, 0.35);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 248, 235, 0.18);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .b25-shimmer-text {
+            background: linear-gradient(90deg, #E6B85C 0%, #FFFDF7 35%, #E6B85C 60%, #74A892 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: b25ShimmerLine 5.5s linear infinite;
+        }
+    </style>
+
+    <div id="bonus-25-page" class="hidden" role="dialog" aria-modal="true" aria-label="Sorpresa del 25 Dicembre"
+         style="position:fixed;inset:0;z-index:1300;background:#03060f;opacity:0;transition:opacity 0.6s ease;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;">
+
+        <!-- Canvas Full-Screen: Aurora + Iperspazio 3D + Particelle Testo + Fuochi d'artificio -->
+        <canvas id="b25-canvas" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:none;"></canvas>
+
+        <!-- Leggerissima vignettatura cinematografica + bagliore centrale -->
+        <div class="pointer-events-none" style="position:fixed;inset:0;z-index:1;background:radial-gradient(circle at 50% 48%,transparent 35%,rgba(2,4,10,0.68) 100%);"></div>
+
+        <!-- Barra superiore discreta -->
+        <div class="pointer-events-none" style="position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) 0.75rem max(1rem,env(safe-area-inset-left));">
+            <button id="b25-back-btn" type="button" class="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-white/15 backdrop-blur-md text-xs font-semibold text-[#F5E6C8] shadow-lg transition-all active:scale-95">
+                <span>←</span>
+                <span>Calendario</span>
+            </button>
+
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <span id="b25-top-pill" class="px-3 py-1 rounded-full bg-[#E6B85C]/12 border border-[#E6B85C]/35 backdrop-blur-md text-[10px] font-bold uppercase tracking-[0.18em] text-[#E6B85C]">
+                    25 DIC • EXTRA
+                </span>
+                <button id="b25-audio-btn" type="button" aria-label="Attiva o disattiva audio"
+                        class="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.16] border border-white/15 backdrop-blur-md text-sm text-[#FFF8EB] flex items-center justify-center shadow-lg transition-all active:scale-95">
+                    🔊
+                </button>
+            </div>
+        </div>
+
+        <!-- Overlay testi principali -->
+        <div class="relative z-10 min-h-full w-full flex flex-col items-center justify-center px-5 pt-20 pb-10 text-center pointer-events-none" style="padding-bottom:max(2.5rem,env(safe-area-inset-bottom));">
+
+            <!-- FASE 1: MONOLITE 25 + ANELLO DI CARICA "TIENI PREMUTO" -->
+            <div id="b25-box-stage" class="flex flex-col items-center space-y-5 w-full max-w-sm transition-all duration-500">
+                <div class="space-y-1.5">
+                    <div id="b25-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.24em] text-[#E6B85C]/90">
+                        Livello segreto sbloccato
+                    </div>
+                    <h2 id="b25-stage-title" class="font-holiday text-4xl sm:text-5xl font-bold text-[#FFFDF7] leading-tight" style="text-shadow:0 4px 28px rgba(0,0,0,0.85);">
+                        Non era finita.
+                    </h2>
+                    <p id="b25-stage-sub" class="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-xs mx-auto"></p>
+                </div>
+
+                <!-- Portale orbitale attorno alla casella 25 -->
+                <div id="b25-portal-wrap" class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center select-none my-1">
+                    <!-- Anelli orbitali SVG + barra carica circolare -->
+                    <svg viewBox="0 0 260 260" class="pointer-events-none absolute inset-0 w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="b25ChargeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFFDF7"/>
+                                <stop offset="50%" stop-color="#E6B85C"/>
+                                <stop offset="100%" stop-color="#74A892"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Orbita tratteggiata esterna -->
+                        <g class="b25-orbit-cw" style="transform-origin:130px 130px;">
+                            <circle cx="130" cy="130" r="122" fill="none" stroke="rgba(230,184,92,0.22)" stroke-width="1" stroke-dasharray="5 9"/>
+                            <circle cx="252" cy="130" r="3" fill="#E6B85C"/>
+                            <circle cx="8" cy="130" r="2" fill="#74A892"/>
+                        </g>
+                        <!-- Orbita interna controrotante -->
+                        <g class="b25-orbit-ccw" style="transform-origin:130px 130px;">
+                            <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(255,248,235,0.14)" stroke-width="1" stroke-dasharray="2 12"/>
+                            <circle cx="130" cy="22" r="2.2" fill="#FFFDF7"/>
+                        </g>
+                        <!-- Traccia e arco di caricamento -->
+                        <circle cx="130" cy="130" r="114" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/>
+                        <circle id="b25-charge-ring" cx="130" cy="130" r="114" fill="none" stroke="url(#b25ChargeGrad)" stroke-width="4.5" stroke-linecap="round"
+                                transform="rotate(-90 130 130)" style="filter:drop-shadow(0 0 8px rgba(230,184,92,0.8));"/>
+                    </svg>
+
+                    <!-- Singola casella monolitica 25 -->
+                    <button id="b25-box-btn" type="button" aria-label="Tieni premuto per aprire la casella del 25 Dicembre"
+                            class="pointer-events-auto relative w-44 h-44 sm:w-48 sm:h-48 rounded-[2.1rem] b25-monolith-locked b25-float flex flex-col items-center justify-center overflow-hidden select-none transition-all duration-300"
+                            style="touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;">
+                        <!-- Riflesso vetro diagonale -->
+                        <div class="pointer-events-none absolute -top-10 -left-10 w-36 h-56 bg-gradient-to-br from-white/20 via-white/5 to-transparent rotate-12 blur-md"></div>
+                        <!-- Alone interno reattivo durante la carica -->
+                        <div id="b25-box-core-glow" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(230,184,92,0.65)_0%,rgba(116,168,146,0.2)_45%,transparent_72%)] opacity-20 transition-opacity duration-150"></div>
+
+                        <span id="b25-box-num" class="relative z-10 font-holiday text-7xl sm:text-[84px] font-bold leading-none b25-shimmer-text" style="filter:drop-shadow(0 0 18px rgba(230,184,92,0.45));">
+                            25
+                        </span>
+                        <span id="b25-box-label" class="relative z-10 mt-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#F5E6C8]/90">
+                            🔒 Mezzanotte
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Conto alla rovescia (prima del 25 Dicembre 00:00) -->
+                <div id="b25-countdown-wrap" class="w-full space-y-2.5">
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                        <div class="py-2.5 rounded-xl bg-white/[0.045] border border-white/10 backdrop-blur-md">
+                            <div id="b25-cd-d" class="font-holiday text-2xl font-bold text-white leading-none">00</div>
+                            <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-1">Giorni</div>
+                        </div>
+                        <div class="py-2.5 rounded-xl bg-white/[0.045] border border-white/10 backdrop-blur-md">
+                            <div id="b25-cd-h" class="font-holiday text-2xl font-bold text-white leading-none">00</div>
+                            <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-1">Ore</div>
+                        </div>
+                        <div class="py-2.5 rounded-xl bg-white/[0.045] border border-white/10 backdrop-blur-md">
+                            <div id="b25-cd-m" class="font-holiday text-2xl font-bold text-white leading-none">00</div>
+                            <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-1">Min</div>
+                        </div>
+                        <div class="py-2.5 rounded-xl bg-white/[0.045] border border-[#E6B85C]/35 backdrop-blur-md">
+                            <div id="b25-cd-s" class="font-holiday text-2xl font-bold text-[#E6B85C] leading-none">00</div>
+                            <div class="text-[9px] text-slate-400 uppercase tracking-wider mt-1">Sec</div>
+                        </div>
+                    </div>
+                    <p id="b25-lock-msg" class="text-[11px] text-slate-400 italic min-h-[16px]"></p>
+                </div>
+
+                <!-- Stato carica quando pronta -->
+                <div id="b25-ready-wrap" class="hidden flex-col items-center space-y-1">
+                    <div id="b25-charge-pct" class="font-mono text-xs font-bold tracking-[0.2em] text-[#E6B85C]">0%</div>
+                    <p id="b25-ready-hint" class="text-xs font-semibold tracking-[0.14em] uppercase text-[#FFF8EB]/90">
+                        Tieni premuto il 25 per accenderlo
+                    </p>
+                </div>
+            </div>
+
+            <!-- FASE INTERMEDIA: micro didascalia opzionale mentre il testo di stelle si muove -->
+            <div id="b25-morph-hint" class="hidden fixed bottom-10 inset-x-0 text-center text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F5E6C8]/65 pointer-events-none transition-opacity duration-500" style="bottom:max(2.25rem,env(safe-area-inset-bottom));">
+                Sfiora le stelle ✨
+            </div>
+
+            <!-- FASE FINALE: CARD IN VETRO SOPRA L'AURORA E I FUOCHI D'ARTIFICIO -->
+            <div id="b25-finale" class="hidden w-full max-w-md flex flex-col items-center space-y-4">
+                <div id="b25-f-card" class="pointer-events-auto b25-glass-card w-full rounded-[1.75rem] p-5 sm:p-6 space-y-4 opacity-0 translate-y-6 scale-95 transition-all duration-700 ease-out">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6B85C]/12 border border-[#E6B85C]/35 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E6B85C]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#E6B85C] shadow-[0_0_8px_#E6B85C]"></span>
+                        <span id="b25-f-badge"></span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <h2 id="b25-f-title" class="font-holiday text-4xl sm:text-5xl font-bold leading-tight b25-shimmer-text"></h2>
+                        <p id="b25-f-sub" class="text-xs sm:text-sm font-medium text-[#A3D1BE]"></p>
+                    </div>
+
+                    <!-- Mini "Wrapped" in numeri -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <div class="rounded-xl bg-white/[0.045] border border-white/10 py-2.5 px-1">
+                            <div id="b25-stat-days" class="font-holiday text-2xl sm:text-3xl font-bold text-[#FFFDF7] leading-none">–</div>
+                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Giorni</div>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.045] border border-white/10 py-2.5 px-1">
+                            <div id="b25-stat-doors" class="font-holiday text-2xl sm:text-3xl font-bold text-[#E6B85C] leading-none">24/24</div>
+                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Finestre</div>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.045] border border-white/10 py-2.5 px-1">
+                            <div class="font-holiday text-2xl sm:text-3xl font-bold text-[#A3D1BE] leading-none">+1</div>
+                            <div class="text-[9px] uppercase tracking-wider text-slate-400 mt-1">Segreta</div>
+                        </div>
+                    </div>
+
+                    <div class="h-px w-full bg-gradient-to-r from-transparent via-[#E6B85C]/45 to-transparent"></div>
+
+                    <p id="b25-f-msg" class="text-sm sm:text-[15px] text-slate-100/95 leading-relaxed"></p>
+
+                    <div class="rounded-2xl bg-[#E6B85C]/[0.08] border border-[#E6B85C]/30 p-3.5 text-center space-y-1">
+                        <div id="b25-f-ps-label" class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E6B85C]"></div>
+                        <p id="b25-f-ps-text" class="text-xs sm:text-sm font-semibold text-[#FFF8EB] leading-relaxed whitespace-pre-line"></p>
+                    </div>
+
+                    <a id="b25-f-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="hidden inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#F3D078] via-[#E6B85C] to-[#C8963E] text-slate-950 font-bold text-sm shadow-lg hover:brightness-110 transition-all active:scale-95"></a>
+                </div>
+
+                <div id="b25-f-actions" class="flex flex-col items-center gap-2.5 opacity-0 transition-opacity duration-700">
+                    <p class="text-[11px] text-slate-300/80 tracking-wide">
+                        Tocca o trascina nel cielo per altri fuochi d’artificio ✨
+                    </p>
+                    <button id="b25-replay-btn" type="button" class="pointer-events-auto px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-[#E6B85C]/40 text-[#F5E6C8] text-xs font-semibold backdrop-blur-md transition-all active:scale-95">
+                        ↺ Rivedi lo spettacolo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            /**
+             * ⚙️ PERSONALIZZAZIONE RAPIDA DEL 25 DICEMBRE
+             * Cambia i testi e la data esatta in cui vi siete conosciuti (YYYY-MM-DD).
+             * Metti forceUnlock: true SOLO per testarla subito, poi rimetti false.
+             */
+            const BONUS_25_CONFIG = {
+                forceUnlock: true,
+                firstMetDate: '2026-08-01', // Metti il giorno esatto (formato AAAA-MM-GG)
+                morphName: 'MARI',          // La parola finale formata dalle stelle
+                badge: '25 DICEMBRE • LIVELLO SEGRETO',
+                title: 'Buon Natale, Mari.',
+                subtitle: 'Ventiquattro finestre non bastavano.',
+                message: 'Da agosto a oggi ne abbiamo già combinate parecchie. Tra codici, indizi e qualche bug sfiorato, mi sono divertito un sacco a fare tutto questo per te.',
+                finalRevealLabel: 'CHIUSURA UFFICIALE',
+                finalRevealText: 'Il calendario finisce qui: il resto si festeggia dal vivo. Buone feste davvero. 🎄',
+                // Facoltativo: se li compili compare un pulsante dorato sotto il messaggio (video, foto, biglietto…)
+                optionalButtonLabel: '',
+                optionalButtonUrl: ''
+            };
+
+            const UNLOCK_KEY = 'winter_advent_bonus25_unlocked';
+            const OPENED_KEY = 'winter_advent_bonus25_opened';
+            const TARGET_DATE = new Date(2026, 11, 25, 0, 0, 0);
+            const HOLD_DURATION = 2.2; // secondi di pressione per accendere
+
+            // DOM
+            const pageEl = document.getElementById('bonus-25-page');
+            const canvas = document.getElementById('b25-canvas');
+            const ctx = canvas.getContext('2d');
+            const backBtn = document.getElementById('b25-back-btn');
+            const audioBtn = document.getElementById('b25-audio-btn');
+            const topPill = document.getElementById('b25-top-pill');
+
+            const boxStage = document.getElementById('b25-box-stage');
+            const eyebrowEl = document.getElementById('b25-eyebrow');
+            const stageTitle = document.getElementById('b25-stage-title');
+            const stageSub = document.getElementById('b25-stage-sub');
+            const boxBtn = document.getElementById('b25-box-btn');
+            const boxLabel = document.getElementById('b25-box-label');
+            const boxCoreGlow = document.getElementById('b25-box-core-glow');
+            const chargeRing = document.getElementById('b25-charge-ring');
+            const countdownWrap = document.getElementById('b25-countdown-wrap');
+            const cdD = document.getElementById('b25-cd-d');
+            const cdH = document.getElementById('b25-cd-h');
+            const cdM = document.getElementById('b25-cd-m');
+            const cdS = document.getElementById('b25-cd-s');
+            const lockMsg = document.getElementById('b25-lock-msg');
+            const readyWrap = document.getElementById('b25-ready-wrap');
+            const chargePctEl = document.getElementById('b25-charge-pct');
+            const readyHint = document.getElementById('b25-ready-hint');
+
+            const morphHint = document.getElementById('b25-morph-hint');
+            const finaleEl = document.getElementById('b25-finale');
+            const fCard = document.getElementById('b25-f-card');
+            const fBadge = document.getElementById('b25-f-badge');
+            const fTitle = document.getElementById('b25-f-title');
+            const fSub = document.getElementById('b25-f-sub');
+            const fMsg = document.getElementById('b25-f-msg');
+            const fPsLabel = document.getElementById('b25-f-ps-label');
+            const fPsText = document.getElementById('b25-f-ps-text');
+            const fBtn = document.getElementById('b25-f-btn');
+            const fActions = document.getElementById('b25-f-actions');
+            const replayBtn = document.getElementById('b25-replay-btn');
+            const statDaysEl = document.getElementById('b25-stat-days');
+            const statDoorsEl = document.getElementById('b25-stat-doors');
+
+            // Popola testi statici in sicurezza
+            fBadge.textContent = BONUS_25_CONFIG.badge;
+            fTitle.textContent = BONUS_25_CONFIG.title;
+            fSub.textContent = BONUS_25_CONFIG.subtitle;
+            fMsg.textContent = BONUS_25_CONFIG.message;
+            fPsLabel.textContent = BONUS_25_CONFIG.finalRevealLabel;
+            fPsText.textContent = BONUS_25_CONFIG.finalRevealText;
+            if (BONUS_25_CONFIG.optionalButtonUrl && BONUS_25_CONFIG.optionalButtonLabel) {
+                fBtn.href = BONUS_25_CONFIG.optionalButtonUrl;
+                fBtn.textContent = BONUS_25_CONFIG.optionalButtonLabel;
+                fBtn.classList.remove('hidden');
+            }
+
+            // Anello SVG carica
+            const RING_CIRC = 2 * Math.PI * 114;
+            chargeRing.style.strokeDasharray = `${RING_CIRC}`;
+            chargeRing.style.strokeDashoffset = `${RING_CIRC}`;
+
+            // Stato generale
+            let isPageOpen = false;
+            let mode = 'locked'; // 'locked' | 'ready' | 'warp' | 'morph' | 'finale'
+            let prevOverflow = '';
+            let rafId = null;
+            let lastTime = 0;
+            let elapsedTime = 0;
+            let countdownTimer = null;
+            let portalTimer = null;
+            let fwInterval = null;
+            let shootTimer = null;
+            let seqTimers = [];
+
+            // Stato "Tieni premuto"
+            let isHolding = false;
+            let holdProgress = 0;
+            let lastTickPct = 0;
+
+            // Stato pointer & parallax
+            let pointer = { x: -999, y: -999, down: false };
+            let tiltX = 0, tiltY = 0;
+
+            // Canvas & sprite luminosi (60fps anche su telefoni vecchi)
+            let cw = 0, ch = 0, dpr = 1;
+            let morphCount = 520;
+            let stars = [];
+            let chargeSparks = [];
+            let morphParticles = [];
+            let morphState = 'hidden'; // 'hidden' | 'gather' | 'scatter'
+            let rockets = [];
+            let fwParticles = [];
+            let shootingStars = [];
+            let warpSpeed = 0.25;
+            let warpTarget = 0.25;
+            let screenFlash = 0;
+            let auroraAlpha = 0.25;
+            let auroraTarget = 0.25;
+
+            const STAR_COLORS = ['#FFFDF7', '#FDE68A', '#FFF8EB', '#A3D1BE', '#CBD5E1'];
+            const FW_PALETTES = [
+                ['#E6B85C', '#FFFDF7', '#F3D078'],
+                ['#74A892', '#A3D1BE', '#FFFDF7'],
+                ['#EC9A9F', '#D9534F', '#FFE4E6'],
+                ['#F5E6C8', '#E6B85C', '#74A892']
+            ];
+
+            function makeGlowSprite(inner, mid) {
+                const s = document.createElement('canvas');
+                s.width = 32;
+                s.height = 32;
+                const gctx = s.getContext('2d');
+                const grad = gctx.createRadialGradient(16, 16, 1, 16, 16, 16);
+                grad.addColorStop(0, inner);
+                grad.addColorStop(0.28, mid);
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                gctx.fillStyle = grad;
+                gctx.fillRect(0, 0, 32, 32);
+                return s;
+            }
+
+            const SPRITES = [
+                makeGlowSprite('rgba(255,253,247,1)', 'rgba(230,184,92,0.58)'),
+                makeGlowSprite('rgba(255,255,255,1)', 'rgba(245,230,200,0.52)'),
+                makeGlowSprite('rgba(232,255,244,1)', 'rgba(116,168,146,0.55)'),
+                makeGlowSprite('rgba(255,236,238,1)', 'rgba(236,154,159,0.5)')
+            ];
+
+            // =================================================================
+            // 🎧 WEB AUDIO SINTETIZZATO (zero file esterni, sicuro su iOS)
+            // =================================================================
+            let soundEnabled = true;
+            let audioCtx = null;
+            let noiseBuffer = null;
+            let chargeOsc = null;
+            let chargeGain = null;
+
+            function ensureAudio() {
+                if (!soundEnabled) return null;
+                try {
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (!AC) return null;
+                        audioCtx = new AC();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+                    if (!noiseBuffer) {
+                        const sr = audioCtx.sampleRate;
+                        const len = Math.floor(sr * 1.4);
+                        noiseBuffer = audioCtx.createBuffer(1, len, sr);
+                        const data = noiseBuffer.getChannelData(0);
+                        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+                    }
+                    return audioCtx;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function startChargeTone() {
+                const ac = ensureAudio();
+                if (!ac) return;
+                stopChargeTone();
+                try {
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(98, ac.currentTime);
+                    gain.gain.setValueAtTime(0.0001, ac.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.045, ac.currentTime + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start();
+                    chargeOsc = osc;
+                    chargeGain = gain;
+                } catch (_) {}
+            }
+
+            function updateChargeTone(p) {
+                if (!audioCtx || !chargeOsc || !chargeGain) return;
+                try {
+                    chargeOsc.frequency.setTargetAtTime(98 + p * 360, audioCtx.currentTime, 0.04);
+                    chargeGain.gain.setTargetAtTime(0.025 + p * 0.055, audioCtx.currentTime, 0.05);
+                } catch (_) {}
+            }
+
+            function stopChargeTone() {
+                if (chargeOsc && chargeGain && audioCtx) {
+                    try {
+                        const now = audioCtx.currentTime;
+                        chargeGain.gain.cancelScheduledValues(now);
+                        chargeGain.gain.setValueAtTime(Math.max(0.0001, chargeGain.gain.value), now);
+                        chargeGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+                        chargeOsc.stop(now + 0.18);
+                    } catch (_) {}
+                }
+                chargeOsc = null;
+                chargeGain = null;
+            }
+
+            function playWarpWhoosh() {
+                const ac = ensureAudio();
+                if (!ac || !noiseBuffer) return;
+                try {
+                    const now = ac.currentTime;
+                    const src = ac.createBufferSource();
+                    src.buffer = noiseBuffer;
+                    const filter = ac.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(160, now);
+                    filter.frequency.exponentialRampToValueAtTime(1600, now + 0.65);
+                    filter.frequency.exponentialRampToValueAtTime(180, now + 1.35);
+                    filter.Q.value = 1.6;
+                    const gain = ac.createGain();
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.4);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.38);
+                    src.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ac.destination);
+                    src.start(now);
+                    src.stop(now + 1.4);
+
+                    // Bass drop cinematografico
+                    const sub = ac.createOscillator();
+                    const sgain = ac.createGain();
+                    sub.type = 'sine';
+                    sub.frequency.setValueAtTime(135, now);
+                    sub.frequency.exponentialRampToValueAtTime(36, now + 1.2);
+                    sgain.gain.setValueAtTime(0.0001, now);
+                    sgain.gain.exponentialRampToValueAtTime(0.14, now + 0.08);
+                    sgain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+                    sub.connect(sgain);
+                    sgain.connect(ac.destination);
+                    sub.start(now);
+                    sub.stop(now + 1.38);
+                } catch (_) {}
+            }
+
+            function playChimeChord(freqs) {
+                const ac = ensureAudio();
+                if (!ac) return;
+                try {
+                    const now = ac.currentTime;
+                    freqs.forEach((f, idx) => {
+                        const osc = ac.createOscillator();
+                        const gain = ac.createGain();
+                        osc.type = 'sine';
+                        const start = now + idx * 0.055;
+                        osc.frequency.setValueAtTime(f, start);
+                        gain.gain.setValueAtTime(0.0001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.04, start + 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.75);
+                        osc.connect(gain);
+                        gain.connect(ac.destination);
+                        osc.start(start);
+                        osc.stop(start + 1.8);
+                    });
+                } catch (_) {}
+            }
+
+            function playFireworkPop(soft = false) {
+                const ac = ensureAudio();
+                if (!ac || !noiseBuffer) return;
+                try {
+                    const now = ac.currentTime;
+                    const src = ac.createBufferSource();
+                    src.buffer = noiseBuffer;
+                    const filter = ac.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(soft ? 650 : 980, now);
+                    filter.frequency.exponentialRampToValueAtTime(140, now + 0.42);
+                    const gain = ac.createGain();
+                    const peak = soft ? 0.045 : 0.085;
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+                    src.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ac.destination);
+                    src.start(now);
+                    src.stop(now + 0.5);
+                } catch (_) {}
+            }
+
+            audioBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                audioBtn.textContent = soundEnabled ? '🔊' : '🔇';
+                if (!soundEnabled) stopChargeTone();
+                else ensureAudio();
+            });
+
+            // =================================================================
+            // HELPER
+            // =================================================================
+            const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+            const isTimeReached = () => BONUS_25_CONFIG.forceUnlock || new Date() >= TARGET_DATE;
+
+            function getDiffParts() {
+                const diff = Math.max(0, TARGET_DATE - new Date());
+                return {
+                    diff,
+                    d: Math.floor(diff / 86400000),
+                    h: Math.floor((diff / 3600000) % 24),
+                    m: Math.floor((diff / 60000) % 60),
+                    s: Math.floor((diff / 1000) % 60)
+                };
+            }
+
+            function safeStorageGet(k) {
+                try { return localStorage.getItem(k); } catch (_) { return null; }
+            }
+            function safeStorageSet(k, v) {
+                try { localStorage.setItem(k, v); } catch (_) {}
+            }
+
+            function updateWrappedStats() {
+                try {
+                    const start = new Date(`${BONUS_25_CONFIG.firstMetDate}T00:00:00`);
+                    const now = new Date();
+                    const days = Math.max(1, Math.floor((now - start) / 86400000));
+                    statDaysEl.textContent = isFinite(days) ? `${days}` : '–';
+                } catch (_) {
+                    statDaysEl.textContent = '–';
+                }
+                try {
+                    const opened = JSON.parse(safeStorageGet('winter_advent_opened_v2') || '[]');
+                    if (Array.isArray(opened) && opened.length > 0) {
+                        statDoorsEl.textContent = `${opened.length}/24`;
+                    }
+                } catch (_) {}
+            }
+
+            function isPortalUnlocked() {
+                if (BONUS_25_CONFIG.forceUnlock) return true;
+                if (safeStorageGet(UNLOCK_KEY) === 'true') return true;
+                try {
+                    const opened = JSON.parse(safeStorageGet('winter_advent_opened_v2') || '[]');
+                    if (Array.isArray(opened) && opened.includes(24)) return true;
+                } catch (_) {}
+                return false;
+            }
+
+            function clearSeqTimers() {
+                seqTimers.forEach(clearTimeout);
+                seqTimers = [];
+            }
+
+            function addSeqTimer(fn, ms) {
+                const id = setTimeout(fn, ms);
+                seqTimers.push(id);
+                return id;
+            }
+
+            function resizeCanvas() {
+                cw = window.innerWidth;
+                ch = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(cw * dpr);
+                canvas.height = Math.floor(ch * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                morphCount = cw < 640 ? 480 : 660;
+            }
+
+            function resetStar(s, farOnly) {
+                s.x = (Math.random() - 0.5) * cw * 2.4;
+                s.y = (Math.random() - 0.5) * ch * 2.4;
+                s.z = farOnly ? (850 + Math.random() * 200) : (Math.random() * 1020 + 20);
+                s.prevZ = s.z;
+                s.color = STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)];
+            }
+
+            function initStars() {
+                const count = Math.min(250, Math.max(140, Math.floor((cw * ch) / 4800)));
+                stars = Array.from({ length: count }, () => {
+                    const s = { x: 0, y: 0, z: 100, prevZ: 100, color: '#FFFDF7' };
+                    resetStar(s, false);
+                    return s;
+                });
+            }
+
+            // =================================================================
+            // ✨ PARTICELLE CHE COMPONGONO LE SCRITTE ("25" -> "BUON NATALE" -> "MARI")
+            // =================================================================
+            function ensureMorphPool() {
+                if (morphParticles.length >= morphCount) {
+                    morphParticles.length = morphCount;
+                    return;
+                }
+                while (morphParticles.length < morphCount) {
+                    morphParticles.push({
+                        x: cw / 2 + (Math.random() - 0.5) * cw * 0.9,
+                        y: ch / 2 + (Math.random() - 0.5) * ch * 0.9,
+                        vx: (Math.random() - 0.5) * 2,
+                        vy: (Math.random() - 0.5) * 2,
+                        tx: cw / 2,
+                        ty: ch / 2,
+                        size: 5.5 + Math.random() * 6.5,
+                        sprite: Math.random() < 0.52 ? 0 : (Math.random() < 0.72 ? 1 : 2),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: 0
+                    });
+                }
+            }
+
+            function sampleTextPoints(lines, baseFactor) {
+                const ow = Math.min(cw, 920);
+                const oh = Math.min(ch, 560);
+                const off = document.createElement('canvas');
+                off.width = Math.max(220, Math.floor(ow));
+                off.height = Math.max(220, Math.floor(oh));
+                const octx = off.getContext('2d');
+
+                const longest = lines.reduce((a, b) => (a.length >= b.length ? a : b), '');
+                let fontSize = Math.floor(Math.min(off.width * baseFactor, off.height * (lines.length > 1 ? 0.30 : 0.44)));
+                octx.textAlign = 'center';
+                octx.textBaseline = 'middle';
+
+                while (fontSize > 28) {
+                    octx.font = `700 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+                    if (octx.measureText(longest).width <= off.width * 0.84) break;
+                    fontSize -= 4;
+                }
+
+                const lineHeight = fontSize * 1.02;
+                const startY = off.height / 2 - ((lines.length - 1) * lineHeight) / 2;
+                octx.fillStyle = '#FFFFFF';
+                octx.strokeStyle = '#FFFFFF';
+                octx.lineWidth = Math.max(1.5, fontSize * 0.032);
+                lines.forEach((line, i) => {
+                    const y = startY + i * lineHeight;
+                    octx.strokeText(line, off.width / 2, y);
+                    octx.fillText(line, off.width / 2, y);
+                });
+
+                const data = octx.getImageData(0, 0, off.width, off.height).data;
+                const pts = [];
+                const step = off.width < 460 ? 3 : 4;
+                const offsetY = ch * 0.04;
+
+                for (let y = 0; y < off.height; y += step) {
+                    for (let x = 0; x < off.width; x += step) {
+                        if (data[(y * off.width + x) * 4 + 3] > 140) {
+                            pts.push({
+                                x: x - off.width / 2 + cw / 2,
+                                y: y - off.height / 2 + ch / 2 - offsetY
+                            });
+                        }
+                    }
+                }
+                if (!pts.length) return [];
+                // Mescolamento per riempimento uniforme
+                for (let i = pts.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pts[i], pts[j]] = [pts[j], pts[i]];
+                }
+                return Array.from({ length: morphCount }, (_, i) => pts[i % pts.length]);
+            }
+
+            function morphToText(lines, baseFactor, spreadImpulse = 0) {
+                ensureMorphPool();
+                const targets = sampleTextPoints(lines, baseFactor);
+                if (!targets.length) return;
+                morphState = 'gather';
+
+                for (let i = 0; i < morphParticles.length; i++) {
+                    const p = morphParticles[i];
+                    p.tx = targets[i].x;
+                    p.ty = targets[i].y;
+                    if (spreadImpulse > 0) {
+                        const ang = Math.random() * Math.PI * 2;
+                        const mag = (0.3 + Math.random() * 0.7) * spreadImpulse;
+                        p.vx += Math.cos(ang) * mag;
+                        p.vy += Math.sin(ang) * mag;
+                    }
+                }
+            }
+
+            function scatterMorphToFireworks() {
+                morphState = 'scatter';
+                const cx = cw / 2;
+                const cy = ch / 2 - ch * 0.04;
+                for (let i = 0; i < morphParticles.length; i++) {
+                    const p = morphParticles[i];
+                    const ang = Math.atan2(p.y - cy, p.x - cx) + (Math.random() - 0.5) * 0.55;
+                    const spd = 4.2 + Math.random() * 9.5;
+                    p.vx = Math.cos(ang) * spd;
+                    p.vy = Math.sin(ang) * spd - 1.4;
+                }
+            }
+
+            // =================================================================
+            // 🎆 FUOCHI D'ARTIFICIO MULTI-STILE (Sfera, Doppio Anello, Salice, Cuore)
+            // =================================================================
+            function launchFirework(targetX, targetY, forcedStyle) {
+                if (!isPageOpen) return;
+                const tx = targetX !== undefined ? targetX : (cw * (0.14 + Math.random() * 0.72));
+                const ty = targetY !== undefined ? targetY : (ch * (0.14 + Math.random() * 0.36));
+                const startX = cw * (0.2 + Math.random() * 0.6);
+                const startY = ch + 14;
+                const flightFrames = 30 + Math.random() * 10;
+                const gravity = 0.095;
+                const palette = FW_PALETTES[Math.floor(Math.random() * FW_PALETTES.length)];
+                rockets.push({
+                    x: startX,
+                    y: startY,
+                    vx: (tx - startX) / flightFrames,
+                    vy: (ty - startY - 0.5 * gravity * flightFrames * flightFrames) / flightFrames,
+                    gravity,
+                    age: 0,
+                    maxAge: flightFrames,
+                    palette,
+                    style: forcedStyle !== undefined ? forcedStyle : Math.floor(Math.random() * 4)
+                });
+            }
+
+            function explodeFirework(x, y, palette, style) {
+                if (fwParticles.length > 520) return;
+                playFireworkPop(style === 2);
+
+                const spriteIdx = (c) => (c === '#74A892' || c === '#A3D1BE') ? 2 : (c === '#EC9A9F' || c === '#D9534F' ? 3 : (c === '#FFFDF7' ? 1 : 0));
+
+                if (style === 1) {
+                    // Doppio anello concentrico
+                    for (let i = 0; i < 34; i++) {
+                        const a = (Math.PI * 2 * i) / 34;
+                        fwParticles.push({ x, y, vx: Math.cos(a) * 4.4, vy: Math.sin(a) * 4.4, alpha: 1, decay: 0.013, size: 7, sprite: 0, grav: 0.036, drag: 0.98 });
+                    }
+                    for (let i = 0; i < 20; i++) {
+                        const a = (Math.PI * 2 * i) / 20;
+                        fwParticles.push({ x, y, vx: Math.cos(a) * 2.2, vy: Math.sin(a) * 2.2, alpha: 1, decay: 0.016, size: 6.5, sprite: 2, grav: 0.032, drag: 0.98 });
+                    }
+                } else if (style === 2) {
+                    // Salice piangente dorato
+                    for (let i = 0; i < 42; i++) {
+                        const a = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.14;
+                        const sp = 1.4 + Math.random() * 3.1;
+                        fwParticles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, alpha: 1, decay: 0.0085 + Math.random() * 0.004, size: 6.5, sprite: 0, grav: 0.058, drag: 0.968 });
+                    }
+                } else if (style === 3) {
+                    // Cuore stilizzato in oro/rosa
+                    const n = 44;
+                    for (let i = 0; i < n; i++) {
+                        const t = (Math.PI * 2 * i) / n;
+                        const hx = 16 * Math.pow(Math.sin(t), 3) / 16;
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16;
+                        fwParticles.push({
+                            x, y,
+                            vx: hx * 3.8 + (Math.random() - 0.5) * 0.25,
+                            vy: hy * 3.8 + (Math.random() - 0.5) * 0.25,
+                            alpha: 1, decay: 0.011 + Math.random() * 0.004, size: 7.2,
+                            sprite: i % 3 === 0 ? 0 : 3, grav: 0.025, drag: 0.978
+                        });
+                    }
+                } else {
+                    // Crisantemo classico multistrato
+                    for (let i = 0; i < 48; i++) {
+                        const a = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.18;
+                        const sp = 1.5 + Math.random() * 4.2;
+                        const col = palette[i % palette.length];
+                        fwParticles.push({
+                            x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                            alpha: 1, decay: 0.011 + Math.random() * 0.011, size: 5.5 + Math.random() * 3.5,
+                            sprite: spriteIdx(col), grav: 0.044, drag: 0.98
+                        });
+                    }
+                }
+            }
+
+            function spawnShootingStar() {
+                if (!isPageOpen || shootingStars.length > 1) return;
+                shootingStars.push({
+                    x: Math.random() * cw * 0.75,
+                    y: Math.random() * ch * 0.28,
+                    vx: 10 + Math.random() * 6,
+                    vy: 3.8 + Math.random() * 2.5,
+                    life: 1
+                });
+            }
+
+            function spawnChargeSpark() {
+                const cx = cw / 2;
+                const cy = ch / 2;
+                const ang = Math.random() * Math.PI * 2;
+                const dist = Math.min(cw, ch) * (0.34 + Math.random() * 0.26);
+                chargeSparks.push({
+                    x: cx + Math.cos(ang) * dist,
+                    y: cy + Math.sin(ang) * dist,
+                    targetX: cx,
+                    targetY: cy,
+                    speed: 0.04 + Math.random() * 0.05 + holdProgress * 0.09,
+                    size: 6 + Math.random() * 8,
+                    sprite: Math.random() < 0.7 ? 0 : 2
+                });
+            }
+
+            // =================================================================
+            // 🌌 DISEGNO AURORA BOREALE
+            // =================================================================
+            function drawAurora() {
+                if (auroraAlpha < 0.01) return;
+                ctx.save();
+                ctx.globalCompositeOperation = 'screen';
+
+                const ribbons = [
+                    { yBase: ch * 0.16, amp: 26, freq: 0.0042, speed: 0.55, h: ch * 0.34, col: 'rgba(116,168,146,' },
+                    { yBase: ch * 0.22, amp: 34, freq: 0.0034, speed: -0.4, h: ch * 0.3, col: 'rgba(230,184,92,' },
+                    { yBase: ch * 0.12, amp: 22, freq: 0.005, speed: 0.7, h: ch * 0.28, col: 'rgba(158,42,43,' }
+                ];
+
+                ribbons.forEach((rb, idx) => {
+                    const topAlpha = auroraAlpha * (idx === 2 ? 0.18 : 0.24);
+                    const grad = ctx.createLinearGradient(0, rb.yBase - rb.amp, 0, rb.yBase + rb.h);
+                    grad.addColorStop(0, `${rb.col}0)`);
+                    grad.addColorStop(0.28, `${rb.col}${topAlpha.toFixed(3)})`);
+                    grad.addColorStop(0.62, `${rb.col}${(topAlpha * 0.45).toFixed(3)})`);
+                    grad.addColorStop(1, `${rb.col}0)`);
+
+                    ctx.beginPath();
+                    const step = 44;
+                    ctx.moveTo(0, rb.yBase + rb.h);
+                    for (let x = 0; x <= cw + step; x += step) {
+                        const wave = Math.sin(x * rb.freq + elapsedTime * rb.speed) * rb.amp
+                                   + Math.cos(x * rb.freq * 0.6 - elapsedTime * rb.speed * 0.8) * (rb.amp * 0.45);
+                        ctx.lineTo(x, rb.yBase + wave + tiltY * 14);
+                    }
+                    ctx.lineTo(cw, rb.yBase + rb.h);
+                    ctx.closePath();
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                });
+
+                ctx.restore();
+            }
+
+            // =================================================================
+            // 🎞️ LOOP DI RENDER PRINCIPALE (60fps)
+            // =================================================================
+            function drawFrame(now) {
+                if (!isPageOpen) return;
+                const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+                lastTime = now;
+                elapsedTime += dt;
+
+                // Aggiornamento carica "tieni premuto"
+                if (mode === 'ready') {
+                    if (isHolding) {
+                        holdProgress = Math.min(1, holdProgress + dt / HOLD_DURATION);
+                        updateChargeTone(holdProgress);
+                        spawnChargeSpark();
+                        if (holdProgress > 0.45) spawnChargeSpark();
+
+                        const pct = Math.round(holdProgress * 100);
+                        chargePctEl.textContent = `${pct}%`;
+                        chargeRing.style.strokeDashoffset = `${RING_CIRC * (1 - holdProgress)}`;
+                        boxCoreGlow.style.opacity = `${0.2 + holdProgress * 0.8}`;
+
+                        if (holdProgress < 0.4) readyHint.textContent = 'Caricamento sequenza...';
+                        else if (holdProgress < 0.82) readyHint.textContent = 'Motori accesi...';
+                        else readyHint.textContent = 'Decollo...';
+
+                        if (pct >= lastTickPct + 18 && pct < 100) {
+                            lastTickPct = pct;
+                            if (navigator.vibrate) navigator.vibrate(14);
+                        }
+
+                        if (holdProgress >= 1) {
+                            triggerSpectacle();
+                        }
+                    } else if (holdProgress > 0) {
+                        holdProgress = Math.max(0, holdProgress - dt * 1.4);
+                        chargePctEl.textContent = `${Math.round(holdProgress * 100)}%`;
+                        chargeRing.style.strokeDashoffset = `${RING_CIRC * (1 - holdProgress)}`;
+                        boxCoreGlow.style.opacity = `${0.2 + holdProgress * 0.8}`;
+                        if (holdProgress === 0) {
+                            lastTickPct = 0;
+                            readyHint.textContent = 'Tieni premuto il 25 per accenderlo';
+                        }
+                    }
+                }
+
+                // Interpolazione parametri scena
+                warpSpeed += (warpTarget - warpSpeed) * 0.075;
+                auroraAlpha += (auroraTarget - auroraAlpha) * 0.04;
+                screenFlash = Math.max(0, screenFlash * 0.92);
+
+                // Scia cinematografica morbida
+                if (warpSpeed > 3) {
+                    ctx.fillStyle = 'rgba(3, 6, 15, 0.25)';
+                } else if (fwParticles.length > 0 || rockets.length > 0 || morphState !== 'hidden') {
+                    ctx.fillStyle = 'rgba(3, 6, 15, 0.28)';
+                } else {
+                    ctx.fillStyle = 'rgba(3, 6, 15, 0.55)';
+                }
+                ctx.fillRect(0, 0, cw, ch);
+
+                // 1. Aurora boreale
+                drawAurora();
+
+                // 2. Campo stellare 3D / Iperspazio
+                const cx = cw / 2 + tiltX * 18;
+                const cy = ch / 2 + tiltY * 14;
+                const focal = Math.min(cw, ch) * 0.72;
+
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.prevZ = s.z;
+                    s.z -= warpSpeed;
+                    if (s.z <= 2) {
+                        resetStar(s, true);
+                        continue;
+                    }
+                    const sx = cx + (s.x / s.z) * focal;
+                    const sy = cy + (s.y / s.z) * focal;
+                    if (sx < -50 || sx > cw + 50 || sy < -50 || sy > ch + 50) {
+                        resetStar(s, true);
+                        continue;
+                    }
+                    const depth = 1 - s.z / 1060;
+                    if (warpSpeed > 2.2) {
+                        const px = cx + (s.x / s.prevZ) * focal;
+                        const py = cy + (s.y / s.prevZ) * focal;
+                        ctx.beginPath();
+                        ctx.moveTo(px, py);
+                        ctx.lineTo(sx, sy);
+                        ctx.strokeStyle = s.color;
+                        ctx.globalAlpha = Math.min(1, depth * 1.15);
+                        ctx.lineWidth = Math.max(0.8, depth * 2.8);
+                        ctx.stroke();
+                    } else {
+                        const twinkle = 0.65 + 0.35 * Math.sin(elapsedTime * 2.2 + i);
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, Math.max(0.6, depth * 2.0), 0, Math.PI * 2);
+                        ctx.fillStyle = s.color;
+                        ctx.globalAlpha = (0.2 + depth * 0.75) * twinkle;
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1;
+
+                // 3. Stelle cadenti diagonali
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.life -= 0.022;
+                    if (st.life <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+                    grad.addColorStop(0, `rgba(255,253,247,${st.life})`);
+                    grad.addColorStop(1, 'rgba(230,184,92,0)');
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                // 4. Scintille di carica che convergono nel 25
+                if (chargeSparks.length > 0) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    for (let i = chargeSparks.length - 1; i >= 0; i--) {
+                        const cs = chargeSparks[i];
+                        cs.x += (cs.targetX - cs.x) * cs.speed;
+                        cs.y += (cs.targetY - cs.y) * cs.speed;
+                        const dist = Math.hypot(cs.targetX - cs.x, cs.targetY - cs.y);
+                        if (dist < 28) {
+                            chargeSparks.splice(i, 1);
+                            continue;
+                        }
+                        ctx.drawImage(SPRITES[cs.sprite], cs.x - cs.size, cs.y - cs.size, cs.size * 2, cs.size * 2);
+                    }
+                    ctx.restore();
+                }
+
+                // 5. Particelle delle scritte ("25" -> "BUON NATALE" -> "MARI")
+                if (morphState !== 'hidden' && morphParticles.length > 0) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+                    let alive = 0;
+
+                    for (let i = 0; i < morphParticles.length; i++) {
+                        const p = morphParticles[i];
+                        if (morphState === 'gather') {
+                            p.vx += (p.tx - p.x) * 0.088;
+                            p.vy += (p.ty - p.y) * 0.088;
+                            p.vx *= 0.78;
+                            p.vy *= 0.78;
+                            p.alpha = Math.min(1, p.alpha + 0.06);
+
+                            // Interazione col dito: sposta dolcemente le stelle vicino al tocco
+                            if (pointer.x > 0) {
+                                const dx = p.x - pointer.x;
+                                const dy = p.y - pointer.y;
+                                const d2 = dx * dx + dy * dy;
+                                if (d2 < 6400 && d2 > 1) {
+                                    const f = (1 - Math.sqrt(d2) / 80) * 5.2;
+                                    p.vx += (dx / Math.sqrt(d2)) * f;
+                                    p.vy += (dy / Math.sqrt(d2)) * f;
+                                }
+                            }
+                            alive++;
+                        } else {
+                            // Supernova dispersion
+                            p.vy += 0.05;
+                            p.vx *= 0.985;
+                            p.alpha -= 0.015;
+                            if (p.alpha > 0.02) alive++;
+                        }
+
+                        p.x += p.vx;
+                        p.y += p.vy;
+
+                        if (p.alpha <= 0.02) continue;
+                        const twinkle = 0.78 + 0.22 * Math.sin(elapsedTime * 5 + p.phase);
+                        const sz = p.size * twinkle;
+                        ctx.globalAlpha = p.alpha * twinkle;
+                        ctx.drawImage(SPRITES[p.sprite], p.x - sz, p.y - sz, sz * 2, sz * 2);
+                    }
+
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                    if (morphState === 'scatter' && alive === 0) {
+                        morphState = 'hidden';
+                    }
+                }
+
+                // 6. Razzi e particelle dei fuochi d'artificio
+                if (rockets.length > 0 || fwParticles.length > 0) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+
+                    for (let i = rockets.length - 1; i >= 0; i--) {
+                        const r = rockets[i];
+                        r.x += r.vx;
+                        r.y += r.vy;
+                        r.vy += r.gravity;
+                        r.age++;
+
+                        ctx.drawImage(SPRITES[0], r.x - 8, r.y - 8, 16, 16);
+
+                        if (r.age >= r.maxAge || r.vy >= 0.35) {
+                            explodeFirework(r.x, r.y, r.palette, r.style);
+                            rockets.splice(i, 1);
+                        }
+                    }
+
+                    for (let i = fwParticles.length - 1; i >= 0; i--) {
+                        const fp = fwParticles[i];
+                        fp.x += fp.vx;
+                        fp.y += fp.vy;
+                        fp.vy += fp.grav;
+                        fp.vx *= fp.drag;
+                        fp.vy *= fp.drag;
+                        fp.alpha -= fp.decay;
+                        if (fp.alpha <= 0) {
+                            fwParticles.splice(i, 1);
+                            continue;
+                        }
+                        ctx.globalAlpha = fp.alpha * (0.8 + 0.2 * Math.random());
+                        ctx.drawImage(SPRITES[fp.sprite], fp.x - fp.size, fp.y - fp.size, fp.size * 2, fp.size * 2);
+                    }
+
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+
+                // 7. Flash caldo di transizione
+                if (screenFlash > 0.015) {
+                    const grad = ctx.createRadialGradient(cw / 2, ch / 2, 10, cw / 2, ch / 2, Math.max(cw, ch) * 0.72);
+                    grad.addColorStop(0, `rgba(255,252,238,${screenFlash * 0.85})`);
+                    grad.addColorStop(0.4, `rgba(230,184,92,${screenFlash * 0.3})`);
+                    grad.addColorStop(1, 'rgba(3,6,15,0)');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, cw, ch);
+                }
+
+                rafId = requestAnimationFrame(drawFrame);
+            }
+
+            // =================================================================
+            // 🎬 COREOGRAFIA COMPLETA (Warp -> "25" -> "BUON NATALE" -> "MARI" -> Finale)
+            // =================================================================
+            function startAmbientShow() {
+                if (fwInterval) clearInterval(fwInterval);
+                if (shootTimer) clearInterval(shootTimer);
+
+                launchFirework(cw * 0.26, ch * 0.24, 0);
+                addSeqTimer(() => launchFirework(cw * 0.74, ch * 0.22, 1), 360);
+                addSeqTimer(() => launchFirework(cw * 0.5, ch * 0.2, 3), 900);
+
+                fwInterval = setInterval(() => {
+                    if (!isPageOpen || mode !== 'finale') return;
+                    if (rockets.length < 3) launchFirework();
+                }, 1450);
+
+                shootTimer = setInterval(() => {
+                    if (!isPageOpen) return;
+                    if (Math.random() < 0.7) spawnShootingStar();
+                }, 3800);
+            }
+
+            function triggerSpectacle() {
+                isHolding = false;
+                holdProgress = 0;
+                stopChargeTone();
+                boxBtn.classList.remove('b25-charging-shake', 'b25-float');
+                chargeSparks = [];
+
+                clearSeqTimers();
+                if (fwInterval) { clearInterval(fwInterval); fwInterval = null; }
+                if (shootTimer) { clearInterval(shootTimer); shootTimer = null; }
+
+                safeStorageSet(OPENED_KEY, 'true');
+                updateWrappedStats();
+                mode = 'warp';
+                topPill.textContent = '25 DIC • IN CORSO';
+
+                // Nasconde subito la card se stavamo rivedendo lo spettacolo
+                finaleEl.classList.add('hidden');
+                fCard.classList.add('opacity-0', 'translate-y-6', 'scale-95');
+                fActions.classList.add('opacity-0');
+
+                // Implosione della casella 25
+                boxBtn.classList.add('b25-implode');
+                if (navigator.vibrate) navigator.vibrate([35, 25, 95]);
+
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    boxStage.classList.add('hidden');
+                    screenFlash = 0.88;
+                    warpTarget = 42;
+                    auroraTarget = 0.9;
+                    playWarpWhoosh();
+                    spawnShootingStar();
+                }, 380);
+
+                // Uscita dall'iperspazio + formazione "25"
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    warpTarget = 0.25;
+                    auroraTarget = 1;
+                    mode = 'morph';
+                    morphToText(['25'], 0.42, 0);
+                    morphHint.classList.remove('hidden');
+                    playChimeChord([261.63, 392.0, 523.25]);
+                }, 1780);
+
+                // Morph -> "BUON" / "NATALE"
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    morphToText(['BUON', 'NATALE'], 0.23, 3.2);
+                    playChimeChord([329.63, 493.88, 659.25]);
+                }, 3250);
+
+                // Morph -> "MARI"
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    morphToText([BONUS_25_CONFIG.morphName || 'MARI'], 0.3, 3.6);
+                    playChimeChord([392.0, 587.33, 783.99, 987.77]);
+                }, 5050);
+
+                // Supernova + Fuochi + Card in vetro
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    morphHint.classList.add('hidden');
+                    scatterMorphToFireworks();
+                    screenFlash = 0.62;
+                    mode = 'finale';
+                    topPill.textContent = '25 DIC • EXTRA';
+
+                    if (typeof confetti === 'function') {
+                        confetti({
+                            zIndex: 9999,
+                            particleCount: 130,
+                            spread: 115,
+                            origin: { y: 0.46 },
+                            colors: ['#E6B85C', '#FFFDF7', '#74A892', '#EC9A9F', '#9E2A2B']
+                        });
+                    }
+
+                    startAmbientShow();
+                }, 7150);
+
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    finaleEl.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            fCard.classList.remove('opacity-0', 'translate-y-6', 'scale-95');
+                        });
+                    });
+                }, 7650);
+
+                addSeqTimer(() => {
+                    if (!isPageOpen) return;
+                    fActions.classList.remove('opacity-0');
+                }, 8450);
+            }
+
+            // =================================================================
+            // GESTIONE MODI E APERTURA / CHIUSURA PAGINA
+            // =================================================================
+            function applyStageMode(nextMode) {
+                mode = nextMode;
+                boxBtn.classList.remove('b25-implode', 'b25-charging-shake');
+                morphHint.classList.add('hidden');
+                holdProgress = 0;
+                lastTickPct = 0;
+                chargeRing.style.strokeDashoffset = `${RING_CIRC}`;
+                chargePctEl.textContent = '0%';
+                boxCoreGlow.style.opacity = '0.2';
+
+                if (nextMode === 'locked') {
+                    boxStage.classList.remove('hidden');
+                    finaleEl.classList.add('hidden');
+                    boxBtn.className = 'pointer-events-auto relative w-44 h-44 sm:w-48 sm:h-48 rounded-[2.1rem] b25-monolith-locked b25-float flex flex-col items-center justify-center overflow-hidden select-none transition-all duration-300';
+                    boxLabel.textContent = '🔒 Mezzanotte';
+                    countdownWrap.classList.remove('hidden');
+                    readyWrap.classList.add('hidden');
+                    eyebrowEl.textContent = 'Livello segreto sbloccato';
+                    stageTitle.textContent = 'Non era finita.';
+                    stageSub.textContent = 'Questa casella non era sulla casa. Si accende a mezzanotte.';
+                    topPill.textContent = '25 DIC • IN ATTESA';
+                    auroraTarget = 0.45;
+                } else if (nextMode === 'ready') {
+                    boxStage.classList.remove('hidden');
+                    finaleEl.classList.add('hidden');
+                    boxBtn.className = 'pointer-events-auto relative w-44 h-44 sm:w-48 sm:h-48 rounded-[2.1rem] b25-monolith-ready b25-float flex flex-col items-center justify-center overflow-hidden select-none transition-all duration-300';
+                    boxLabel.textContent = 'Tieni premuto';
+                    countdownWrap.classList.add('hidden');
+                    readyWrap.classList.remove('hidden');
+                    readyWrap.classList.add('flex');
+                    readyHint.textContent = 'Tieni premuto il 25 per accenderlo';
+                    eyebrowEl.textContent = '25 Dicembre • Buon Natale';
+                    stageTitle.textContent = 'Ultimo giro.';
+                    stageSub.textContent = 'Alza il volume se vuoi, poi tieni premuto il dito sul 25.';
+                    topPill.textContent = '25 DIC • PRONTA';
+                    auroraTarget = 0.65;
+                } else if (nextMode === 'finale') {
+                    boxStage.classList.add('hidden');
+                    finaleEl.classList.remove('hidden');
+                    fCard.classList.remove('opacity-0', 'translate-y-6', 'scale-95');
+                    fActions.classList.remove('opacity-0');
+                    topPill.textContent = '25 DIC • EXTRA';
+                    auroraTarget = 0.95;
+                }
+            }
+
+            function tickCountdown() {
+                if (!isPageOpen || mode !== 'locked') return;
+                if (isTimeReached()) {
+                    applyStageMode('ready');
+                    if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+                    return;
+                }
+                const { d, h, m, s } = getDiffParts();
+                cdD.textContent = pad(d);
+                cdH.textContent = pad(h);
+                cdM.textContent = pad(m);
+                cdS.textContent = pad(s);
+            }
+
+            function openBonus25Page() {
+                if (isPageOpen) return;
+                isPageOpen = true;
+                prevOverflow = document.body.style.overflow;
+                document.body.style.overflow = 'hidden';
+
+                clearSeqTimers();
+                rockets = [];
+                fwParticles = [];
+                shootingStars = [];
+                chargeSparks = [];
+                morphState = 'hidden';
+                warpSpeed = 0.25;
+                warpTarget = 0.25;
+                screenFlash = 0;
+                lastTime = 0;
+
+                updateWrappedStats();
+                resizeCanvas();
+                initStars();
+
+                pageEl.classList.remove('hidden');
+                requestAnimationFrame(() => { pageEl.style.opacity = '1'; });
+
+                if (isTimeReached()) {
+                    if (safeStorageGet(OPENED_KEY) === 'true') {
+                        applyStageMode('finale');
+                        startAmbientShow();
+                    } else {
+                        applyStageMode('ready');
+                    }
+                } else {
+                    applyStageMode('locked');
+                    tickCountdown();
+                    countdownTimer = setInterval(tickCountdown, 1000);
+                }
+
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(drawFrame);
+                window.addEventListener('keydown', onEscClose);
+            }
+
+            function closeBonus25Page() {
+                if (!isPageOpen) return;
+                isPageOpen = false;
+                isHolding = false;
+                stopChargeTone();
+                clearSeqTimers();
+                if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+                if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+                if (fwInterval) { clearInterval(fwInterval); fwInterval = null; }
+                if (shootTimer) { clearInterval(shootTimer); shootTimer = null; }
+                window.removeEventListener('keydown', onEscClose);
+                pageEl.style.opacity = '0';
+                document.body.style.overflow = prevOverflow;
+                setTimeout(() => { if (!isPageOpen) pageEl.classList.add('hidden'); }, 480);
+            }
+
+            function onEscClose(e) {
+                if (e.key === 'Escape') closeBonus25Page();
+            }
+
+            // =================================================================
+            // EVENTI INTERATTIVI (Hold / Drag / Swipe sulle stelle / Fuochi)
+            // =================================================================
+            function endHold() {
+                if (!isHolding) return;
+                isHolding = false;
+                stopChargeTone();
+                boxBtn.classList.remove('b25-charging-shake');
+                window.removeEventListener('pointerup', endHold);
+                window.removeEventListener('pointercancel', endHold);
+            }
+
+            boxBtn.addEventListener('pointerdown', (e) => {
+                if (mode === 'locked') {
+                    boxBtn.classList.remove('shake-locked');
+                    void boxBtn.offsetWidth;
+                    boxBtn.classList.add('shake-locked');
+                    const { d, h, m } = getDiffParts();
+                    lockMsg.textContent = d > 0
+                        ? `Troppo presto! Si accende a mezzanotte (${d}g ${pad(h)}h ${pad(m)}m).`
+                        : `Quasi ci siamo! Mancano ancora ${pad(h)}h ${pad(m)}m.`;
+                    lockMsg.className = 'text-[11px] text-[#E6B85C] italic min-h-[16px]';
+                    return;
+                }
+                if (mode === 'ready') {
+                    e.preventDefault();
+                    isHolding = true;
+                    boxBtn.classList.add('b25-charging-shake');
+                    startChargeTone();
+                    window.addEventListener('pointerup', endHold);
+                    window.addEventListener('pointercancel', endHold);
+                }
+            });
+            boxBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+            // Tocco / trascinamento sul canvas (muove stelle nel morph, spara fuochi nel finale)
+            pageEl.addEventListener('pointerdown', (e) => {
+                pointer.down = true;
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                if (mode === 'finale' && !e.target.closest('button, a, #b25-f-card')) {
+                    ensureAudio();
+                    launchFirework(e.clientX, e.clientY);
+                }
+            });
+            pageEl.addEventListener('pointermove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                tiltX = ((e.clientX / Math.max(1, cw)) - 0.5) * 2;
+                tiltY = ((e.clientY / Math.max(1, ch)) - 0.5) * 2;
+
+                if (pointer.down && mode === 'finale' && fwParticles.length < 520 && !e.target.closest('#b25-f-card')) {
+                    fwParticles.push({
+                        x: e.clientX + (Math.random() - 0.5) * 8,
+                        y: e.clientY + (Math.random() - 0.5) * 8,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: (Math.random() - 0.5) * 1.4 - 0.6,
+                        alpha: 0.9,
+                        decay: 0.032,
+                        size: 5 + Math.random() * 4,
+                        sprite: Math.random() < 0.7 ? 0 : 1,
+                        grav: 0.02,
+                        drag: 0.96
+                    });
+                }
+            });
+            window.addEventListener('pointerup', () => {
+                pointer.down = false;
+                pointer.x = -999;
+                pointer.y = -999;
+            });
+
+            backBtn.addEventListener('click', closeBonus25Page);
+            replayBtn.addEventListener('click', () => {
+                ensureAudio();
+                boxStage.classList.remove('hidden');
+                boxBtn.classList.remove('b25-implode');
+                triggerSpectacle();
+            });
+
+            window.addEventListener('resize', () => {
+                if (isPageOpen) {
+                    resizeCanvas();
+                    initStars();
+                }
+            });
+
+            // Pulsante portale discreto sotto lo chalet dopo il 24
+            function renderPortalBanner() {
+                if (!isPortalUnlocked()) return;
+                const mainEl = document.querySelector('main');
+                if (!mainEl) return;
+
+                let wrap = document.getElementById('bonus-25-portal-wrap');
+                if (!wrap) {
+                    wrap = document.createElement('div');
+                    wrap.id = 'bonus-25-portal-wrap';
+                    wrap.className = 'mt-5 px-2 sm:px-4';
+                    wrap.innerHTML = `
+                        <button id="bonus-25-portal-btn" type="button"
+                                class="b25-portal-btn w-full rounded-2xl bg-gradient-to-r from-[#070d1d] via-[#132238] to-[#070d1d] border border-[#E6B85C]/65 px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-transform active:scale-[0.98]">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#F3D078] to-[#C8963E] text-slate-950 font-holiday text-2xl font-bold flex items-center justify-center shrink-0 shadow-md">
+                                    25
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#E6B85C]">+1 Casella segreta</div>
+                                    <div id="b25-portal-sub" class="text-xs sm:text-sm font-semibold text-[#FFF8EB] truncate"></div>
+                                </div>
+                            </div>
+                            <span id="b25-portal-cta" class="px-3 py-1.5 rounded-full bg-[#E6B85C]/15 border border-[#E6B85C]/45 text-[11px] font-bold text-[#F5E6C8] shrink-0"></span>
+                        </button>
+                    `;
+                    mainEl.appendChild(wrap);
+                    wrap.querySelector('#bonus-25-portal-btn').addEventListener('click', openBonus25Page);
+                }
+
+                const updateBannerText = () => {
+                    const sub = document.getElementById('b25-portal-sub');
+                    const cta = document.getElementById('b25-portal-cta');
+                    if (!sub || !cta) return;
+                    if (isTimeReached()) {
+                        sub.textContent = safeStorageGet(OPENED_KEY) === 'true'
+                            ? 'Riapri lo spettacolo del 25 ✨'
+                            : 'È pronta la sorpresa del 25 ✨';
+                        cta.textContent = 'Entra →';
+                    } else {
+                        const { d, h, m, s } = getDiffParts();
+                        sub.textContent = d > 0
+                            ? `Si sblocca tra ${d}g ${pad(h)}:${pad(m)}:${pad(s)}`
+                            : `Si sblocca tra ${pad(h)}:${pad(m)}:${pad(s)}`;
+                        cta.textContent = '🔒 00:00';
+                    }
+                };
+
+                updateBannerText();
+                if (portalTimer) clearInterval(portalTimer);
+                portalTimer = setInterval(updateBannerText, 1000);
+            }
+
+            // Chiamata automaticamente alla chiusura della proiezione del 24
+            window.unlockBonus25 = function (autoOpenIfFirst) {
+                const wasUnlocked = safeStorageGet(UNLOCK_KEY) === 'true';
+                safeStorageSet(UNLOCK_KEY, 'true');
+                renderPortalBanner();
+
+                if (!wasUnlocked && autoOpenIfFirst) {
+                    if (typeof closeModal === 'function') closeModal();
+                    openBonus25Page();
+                }
+            };
+
+            renderPortalBanner();
+        })();
+    </script>
 </head>
 <body class="relative selection:bg-[#E6B85C] selection:text-slate-900">
 
@@ -718,9 +2278,10 @@
                 secretPrize: '🍔 Cena fuori nel tuo posto preferito offerta interamente da me!'
             },
             {
+                
                 day: 18,
                 type: 'waxseal',
-                title: 'Posta per Te 💌',
+                title: 'Posta per Te',
                 message: 'C’è una lettera sigillata per il 18 dicembre. Tocca il sigillo di ceralacca per aprirla:',
                 sealText: 'M',
                 letterTitle: 'INVITO SUL GHIACCIO ⛸️✨',
@@ -738,27 +2299,31 @@
                 type: 'puzzle',
                 title: 'Ricomponi lo Scatto 🧩',
                 message: 'Tocca due tessere per scambiarle di posto finché non torna la foto intera:',
-                imageUrl: 'puzzle20.png',
-                gridSize: 4, // 4 = 16 pezzi (puoi mettere 3, 4, 5...)
+                imageUrl: 'puzzle20.jpg',
                 winText: 'Ce l’abbiamo fatta! ❤️'
             },
-            {
+           {
                 day: 21,
                 type: 'polaroid_stack',
                 title: 'Rullino di Noi 🎞️',
                 message: 'Tre scatti da sviluppare e sfogliare:',
                 photos: [
-                    { imageUrl: 'foto1.jpeg', caption: 'Agosto', date: '08/26' },
-                    { imageUrl: 'foto2.jpeg', caption: 'Noi due', date: '10/26' },
-                    { imageUrl: 'foto3.jpeg', caption: 'Dicembre', date: '12/26' }
+                    { imageUrl: 'foto1.jpg', caption: 'Agosto', date: '08/26' },
+                    { imageUrl: 'foto2.jpg', caption: 'Noi due', date: '10/26' },
+                    { imageUrl: 'foto3.jpg', caption: 'Dicembre', date: '12/26' }
                 ]
             },
             {
                 day: 22,
-                type: 'scratch',
-                title: 'Gratta & Vinci',
-                message: 'Passa il dito qui sopra per vedere cosa hai vinto oggi:',
-                secretPrize: '🥐 Colazione portata a letto con cornetto caldo e cappuccino'
+                type: 'safe',
+                title: 'Cassaforte del 22 🔐',
+                message: 'Codice e verifica per aprire quello che c’è dentro:',
+                code: '280826', // Sostituisci con la data vera in formato GGMMAA
+                hint: 'Indizio 1: è una data nel formato GGMMAA',
+                hint2: 'Indizio 2: il giorno in cui ci siamo conosciuti',
+                revealLabel: 'FILE DECLASSIFICATO • SOLO PER MARI',
+                revealMain: 'Codice giusto, impronta verificata: da agosto sei ancora la mia persona preferita.',
+                revealNote: '(Non montarti troppo la testa.)'
             },
             {
                 day: 23,
@@ -773,12 +2338,15 @@
                     { word: 'scivoli', x: 80, y: 56 }
                 ],
                 letterLines: [
-                    'Ventitré giorni sono volati insieme.',
-                    'Ogni stella qui sopra racconta un pezzo bello di noi.',
-                    'Manca solo un giorno alla Vigilia… preparati per domani! ✨❤️'
+                    'Ventitré giorni e cinque stelle collegate.',
+                    'Manca solo una casella alla Vigilia.',
+                    'Prima di chiudere, ti lascio un piccolo codice musicale.'
                 ],
-                finalRevealTitle: '✨ PREMIO DELL’ANTIVIGILIA ✨',
-                finalRevealText: '🍫 Dolcetto o cioccolata calda della serata offerta da me per prepararci alla Vigilia di domani!'
+                finalRevealTitle: '🎧 MESSAGGIO NASCOSTO',
+                finalRevealText: 'Apri la playlist e ascoltala in ordine (niente shuffle!).',
+                finalRevealHint: '_ _ _ • _ _ _ _ _ _ _ _ _ _ !',
+                finalRevealButtonLabel: 'Apri su Spotify',
+                finalRevealUrl: 'https://open.spotify.com/playlist/4CNH99oNK4JQnLsWCuQH1C?si=0y5s8bxHSmWytP4S1-V1Rg&utm_source=whatsapp&pi=puqZ--u5SUSNy'
             },
             {
                 day: 24,
@@ -798,8 +2366,9 @@
         // Orari speciali di sblocco per determinati giorni (es. il 13 alle 12:00, il 20 alle 17:00)
         const UNLOCK_HOURS = {
             13: 12,
-            20: 17
+            
         };
+        const ALWAYS_UNLOCKED_DAYS = [20];
 
         // Messaggi dolci e giocosi quando si prova ad aprire una finestra futura
         const lockedDateMessages = [
@@ -863,6 +2432,7 @@
          */
         function getDayStatus(day) {
             if (openedDays.includes(day)) return 'opened';
+            if (ALWAYS_UNLOCKED_DAYS.includes(day)) return 'today';
 
             const now = new Date();
             const month = now.getMonth(); // 0 = Gennaio, 11 = Dicembre
@@ -1654,6 +3224,7 @@
                 });
             }
 
+            // 16. CAPSULA DEL TEMPO ('capsule')
             // 16. CAPSULA DEL TEMPO ('capsule') - con salvataggio permanente in localStorage
             if (gift.type === 'capsule') {
                 const capStorageKey = `winter_advent_capsule_${day}`;
@@ -1746,9 +3317,22 @@
                             ✨ Scopri il Pensiero del 23 ✨
                         </button>
 
-                        <div id="constellation-real-box" class="hidden p-3.5 rounded-xl bg-gradient-to-br from-[#2D5A4C] to-[#1B3A30] border-2 border-[#E6B85C] text-center space-y-1 shadow-xl">
+                       <div id="constellation-real-box" class="hidden p-4 rounded-xl bg-gradient-to-br from-[#2D5A4C] to-[#1B3A30] border-2 border-[#E6B85C] text-center space-y-2.5 shadow-xl">
                             <div class="text-[11px] font-bold uppercase tracking-widest text-[#E6B85C]">${gift.finalRevealTitle || 'ANTIVIGILIA'}</div>
                             <p class="text-sm font-semibold text-white leading-relaxed">${gift.finalRevealText}</p>
+                            ${gift.finalRevealHint ? `
+                                <div class="px-3 py-1.5 rounded-lg bg-slate-950/35 border border-[#E6B85C]/30 font-mono text-[11px] sm:text-xs font-bold text-[#F5E6C8] tracking-[0.12em]">
+                                    ${gift.finalRevealHint}
+                                </div>
+                            ` : ''}
+                            ${gift.finalRevealUrl ? `
+                                <a href="${gift.finalRevealUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-slate-950 font-bold text-sm shadow-md transition-all active:scale-95">
+                                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+                                        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.62.62 0 0 1-.86.2c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.82-.87 7.1-.5 9.74 1.12.29.18.38.57.2.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33.37.22.48.7.26 1.07zm.11-2.83C14.69 8.95 9.37 8.78 6.29 9.71a.94.94 0 0 1-.54-1.79c3.53-1.07 9.4-.86 13.11 1.34a.94.94 0 0 1-.95 1.61z"/>
+                                    </svg>
+                                    <span>${gift.finalRevealButtonLabel || 'Apri su Spotify'}</span>
+                                </a>
+                            ` : ''}
                         </div>
                     </div>
                 `;
@@ -1851,8 +3435,479 @@
                 });
             }
 
-            // 18. LA SFERA DI NEVE MAGICA (24 Dicembre - 2 Fasi con auto-scroll) ('snowglobe')
+            // 18. LA SFERA DI NEVE MAGICA (24 Dicembre - Sfera -> Assemblaggio dal vivo in proiezione) ('snowglobe')
             if (gift.type === 'snowglobe') {
+                // Stili della proiezione a schermo intero (iniettati una sola volta)
+                if (!document.getElementById('vigilia-projection-styles')) {
+                    const projStyle = document.createElement('style');
+                    projStyle.id = 'vigilia-projection-styles';
+                    projStyle.textContent = `
+                        @keyframes projBeamPulse {
+                            0%, 100% { opacity: 0.72; transform: translateX(-50%) scaleX(1); }
+                            50% { opacity: 0.94; transform: translateX(-50%) scaleX(1.045); }
+                        }
+                        @keyframes projLampFlicker {
+                            0%, 100% { opacity: 0.97; }
+                            19% { opacity: 1; }
+                            31% { opacity: 0.89; }
+                            33% { opacity: 0.99; }
+                            68% { opacity: 0.93; }
+                            71% { opacity: 1; }
+                        }
+                        @keyframes projMoteDrift {
+                            0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+                            20% { opacity: 0.9; }
+                            80% { opacity: 0.55; }
+                            100% { transform: translate3d(var(--dx, 14px), -170px, 0) scale(1.15); opacity: 0; }
+                        }
+                        @keyframes projPetalFall {
+                            0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+                            14% { opacity: 0.75; }
+                            86% { opacity: 0.5; }
+                            100% { transform: translate3d(var(--pdx, 32px), 110vh, 0) rotate(240deg); opacity: 0; }
+                        }
+                        @keyframes projLightSweep {
+                            0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+                            25% { opacity: 0.36; }
+                            75% { opacity: 0.22; }
+                            100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+                        }
+                        @keyframes projCinch {
+                            0% { transform: scale(1, 1); }
+                            45% { transform: scale(0.955, 1.022); }
+                            100% { transform: scale(1, 1); }
+                        }
+                        @keyframes projSway {
+                            0% { transform: rotate(-1.6deg); }
+                            100% { transform: rotate(1.6deg); }
+                        }
+                        .proj-beam {
+                            animation: projBeamPulse 5.5s ease-in-out infinite;
+                        }
+                        .proj-flicker {
+                            animation: projLampFlicker 6s ease-in-out infinite;
+                        }
+                        .proj-cinch {
+                            animation: projCinch 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+                        }
+                        .proj-sway {
+                            animation: projSway 2.9s ease-in-out infinite alternate;
+                        }
+                        .proj-sweep-active {
+                            animation: projLightSweep 1.6s ease-out forwards;
+                        }
+                    `;
+                    document.head.appendChild(projStyle);
+                }
+
+                const makeStem = (hx, hy, bx, by, cxOffset = 0, color = '#2D5A4C') => {
+                    const mx = (hx + bx) / 2 + cxOffset;
+                    const my = (hy + by) / 2;
+                    return `<path d="M${hx} ${hy + 4} Q${mx} ${my} ${bx} ${by}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`;
+                };
+
+                const makeRoseUnit = ({ x, y, s, bx, by, curve, stemColor, dx, dy, rot, outer, stroke, mid, swirl1, swirl2, center }) => `
+                    <g class="bf-flower-unit" style="opacity:0;transform:translate(${dx}px,${dy}px) rotate(${rot}deg) scale(0.86);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.42s ease,transform 0.88s cubic-bezier(0.22,1,0.36,1);">
+                        ${makeStem(x, y, bx, by, curve, stemColor)}
+                        <g transform="translate(${x}, ${y}) scale(${s})">
+                            <circle cx="0" cy="-7.5" r="9.5" fill="${outer}" stroke="${stroke}" stroke-width="0.8"/>
+                            <circle cx="7.2" cy="-2.5" r="9.5" fill="${outer}" stroke="${stroke}" stroke-width="0.8"/>
+                            <circle cx="4.6" cy="6.5" r="9.5" fill="${outer}" stroke="${stroke}" stroke-width="0.8"/>
+                            <circle cx="-4.6" cy="6.5" r="9.5" fill="${outer}" stroke="${stroke}" stroke-width="0.8"/>
+                            <circle cx="-7.2" cy="-2.5" r="9.5" fill="${outer}" stroke="${stroke}" stroke-width="0.8"/>
+                            <circle cx="0" cy="0" r="10.2" fill="${mid}"/>
+                            <path d="M-7 -1 C-7 -7.5, 7 -7.5, 7 -1 C7 5, 1.5 7.5, -3 5.5" fill="none" stroke="${swirl1}" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M-3.5 0 C-3.5 -4.2, 4.2 -3.6, 3.6 1.8 C2.8 4.4, -1.6 4.4, -1.8 1" fill="none" stroke="${swirl2}" stroke-width="1.9" stroke-linecap="round"/>
+                            <circle cx="0" cy="0" r="2.6" fill="${center}"/>
+                        </g>
+                    </g>
+                `;
+
+                const makeDaisyUnit = ({ x, y, s, bx, by, curve, stemColor, dx, dy, rot }) => `
+                    <g class="bf-flower-unit" style="opacity:0;transform:translate(${dx}px,${dy}px) rotate(${rot}deg) scale(0.86);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.4s ease,transform 0.85s cubic-bezier(0.22,1,0.36,1);">
+                        ${makeStem(x, y, bx, by, curve, stemColor)}
+                        <g transform="translate(${x}, ${y}) scale(${s})">
+                            <ellipse cx="0" cy="-9" rx="4.2" ry="7.2" fill="#FFFDF7" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="0" cy="9" rx="4.2" ry="7.2" fill="#FFFDF7" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="-9" cy="0" rx="7.2" ry="4.2" fill="#FFFDF7" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="9" cy="0" rx="7.2" ry="4.2" fill="#FFFDF7" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="-6.3" cy="-6.3" rx="4" ry="6.8" transform="rotate(-45 -6.3 -6.3)" fill="#FAF4E8" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="6.3" cy="-6.3" rx="4" ry="6.8" transform="rotate(45 6.3 -6.3)" fill="#FAF4E8" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="-6.3" cy="6.3" rx="4" ry="6.8" transform="rotate(45 -6.3 6.3)" fill="#FAF4E8" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <ellipse cx="6.3" cy="6.3" rx="4" ry="6.8" transform="rotate(-45 6.3 6.3)" fill="#FAF4E8" stroke="#E6D8BE" stroke-width="0.6"/>
+                            <circle cx="0" cy="0" r="4.8" fill="#E6B85C"/>
+                            <circle cx="-1.3" cy="-1.2" r="1.3" fill="#FFF1CC"/>
+                        </g>
+                    </g>
+                `;
+
+                const makeSparkle = (x, y, s, color = '#E6B85C') => `
+                    <g transform="translate(${x}, ${y}) scale(${s})">
+                        <g class="bf-sparkle" style="opacity:0;transform:scale(0.2);transform-box:fill-box;transform-origin:center;transition:opacity 0.5s ease,transform 0.55s cubic-bezier(0.34,1.56,0.64,1);">
+                            <path d="M0 -6 Q0.8 -0.8 6 0 Q0.8 0.8 0 6 Q-0.8 0.8 -6 0 Q-0.8 -0.8 0 -6 Z" fill="${color}"/>
+                        </g>
+                    </g>
+                `;
+
+                const buildBouquetSvg = () => `
+                    <svg id="bf-sway-svg" viewBox="0 0 240 240" class="w-[min(82vw,370px)] h-[min(82vw,370px)] max-h-[50dvh] relative z-10 overflow-visible" style="transform-origin:120px 212px;filter:drop-shadow(0 0 34px rgba(230,184,92,0.34)) drop-shadow(0 22px 35px rgba(0,0,0,0.6));">
+                        <g id="bf-cinch-group" style="transform-box:view-box;transform-origin:120px 176px;">
+                            <!-- 1. Carta kraft posteriore che sale dietro ai fiori -->
+                            <g id="bf-wrap-back" style="opacity:0;transform:translate(0px,64px) scale(0.72);transform-box:view-box;transform-origin:120px 205px;transition:opacity 0.55s ease,transform 0.78s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M120 162 L48 98 Q70 78 96 90 L120 132 Z" fill="#C9AD82"/>
+                                <path d="M120 162 L192 98 Q170 78 144 90 L120 132 Z" fill="#D4BA91"/>
+                            </g>
+
+                            <!-- 2. Velo di carta crema che si apre attorno alle corolle -->
+                            <g id="bf-tissue-back" style="opacity:0;transform:translate(0px,34px) scaleY(0.45);transform-box:view-box;transform-origin:120px 158px;transition:opacity 0.5s ease,transform 0.72s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M60 124 Q68 100 88 110 Q106 94 120 104 Q134 94 152 110 Q172 100 180 124 L152 158 L88 158 Z" fill="#FAF3E3" opacity="0.96"/>
+                            </g>
+
+                            <!-- 3. Foglie e nebbiolina che si infilano dietro i fiori -->
+                            <g id="bf-foliage-left" style="opacity:0;transform:translate(-66px,-12px) rotate(-18deg);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.5s ease,transform 0.78s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M114 96 Q98 66 102 44 Q118 62 114 96 Z" fill="#74A892"/>
+                                <path d="M105 112 Q80 88 76 62 Q100 72 105 112 Z" fill="#2D5A4C"/>
+                                <path d="M95 126 Q62 114 54 90 Q82 96 95 126 Z" fill="#3B7361"/>
+                                <path d="M92 134 Q68 134 58 118 Q80 116 92 134 Z" fill="#23483D"/>
+                            </g>
+                            <g id="bf-foliage-right" style="opacity:0;transform:translate(66px,-12px) rotate(18deg);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.5s ease,transform 0.78s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M126 96 Q142 66 138 44 Q122 62 126 96 Z" fill="#74A892"/>
+                                <path d="M135 112 Q160 88 164 62 Q140 72 135 112 Z" fill="#2D5A4C"/>
+                                <path d="M145 126 Q178 114 186 90 Q158 96 145 126 Z" fill="#3B7361"/>
+                                <path d="M148 134 Q172 134 182 118 Q160 116 148 134 Z" fill="#23483D"/>
+                            </g>
+                            <g id="bf-babys-breath" style="opacity:0;transform:translate(0px,-48px) scale(0.84);transform-box:view-box;transform-origin:120px 110px;transition:opacity 0.5s ease,transform 0.72s cubic-bezier(0.22,1,0.36,1);">
+                                <g stroke="#74A892" stroke-width="1.3" stroke-linecap="round">
+                                    <line x1="102" y1="102" x2="62" y2="62"/>
+                                    <line x1="138" y1="102" x2="178" y2="62"/>
+                                    <line x1="120" y1="90" x2="120" y2="36"/>
+                                </g>
+                                <g fill="#FFFDF7">
+                                    <circle cx="62" cy="62" r="3.4"/>
+                                    <circle cx="71" cy="56" r="2.7"/>
+                                    <circle cx="56" cy="70" r="2.6"/>
+                                    <circle cx="68" cy="71" r="2.4" fill="#E6B85C"/>
+                                    <circle cx="178" cy="62" r="3.4"/>
+                                    <circle cx="169" cy="56" r="2.7"/>
+                                    <circle cx="184" cy="70" r="2.6"/>
+                                    <circle cx="172" cy="71" r="2.4" fill="#E6B85C"/>
+                                    <circle cx="120" cy="34" r="3.2"/>
+                                    <circle cx="112" cy="43" r="2.5"/>
+                                    <circle cx="128" cy="42" r="2.5" fill="#E6B85C"/>
+                                </g>
+                            </g>
+
+                            <!-- 4. I 10 fiori (corolla + gambo) che volano insieme e formano il mazzo -->
+                            ${makeRoseUnit({ x: 96, y: 70, s: 0.92, bx: 126, by: 224, curve: -4, stemColor: '#244A3E', dx: -92, dy: -58, rot: -26, outer: '#D9787E', stroke: '#B8555C', mid: '#EC9A9F', swirl1: '#FAD0D2', swirl2: '#FFF5F5', center: '#B84A52' })}
+                            ${makeRoseUnit({ x: 144, y: 70, s: 0.92, bx: 114, by: 224, curve: 4, stemColor: '#244A3E', dx: 92, dy: -58, rot: 26, outer: '#F0DEC0', stroke: '#D5BA90', mid: '#FAF0DC', swirl1: '#DFC498', swirl2: '#FFFFFF', center: '#E6B85C' })}
+                            ${makeDaisyUnit({ x: 120, y: 62, s: 0.62, bx: 120, by: 227, curve: 1, stemColor: '#2D5A4C', dx: 0, dy: -98, rot: -12 })}
+                            ${makeRoseUnit({ x: 74, y: 102, s: 0.84, bx: 124, by: 226, curve: -6, stemColor: '#346958', dx: -108, dy: 12, rot: -34, outer: '#E0AE4E', stroke: '#B88424', mid: '#F1CA78', swirl1: '#FFF1CC', swirl2: '#D1942C', center: '#9E6810' })}
+                            ${makeRoseUnit({ x: 166, y: 102, s: 0.84, bx: 116, by: 226, curve: 6, stemColor: '#346958', dx: 108, dy: 12, rot: 34, outer: '#D9787E', stroke: '#B8555C', mid: '#EC9A9F', swirl1: '#FAD0D2', swirl2: '#FFF5F5', center: '#B84A52' })}
+                            ${makeDaisyUnit({ x: 86, y: 86, s: 0.5, bx: 123, by: 225, curve: -3, stemColor: '#2D5A4C', dx: -88, dy: -34, rot: -20 })}
+                            ${makeDaisyUnit({ x: 154, y: 86, s: 0.5, bx: 117, by: 225, curve: 3, stemColor: '#2D5A4C', dx: 88, dy: -34, rot: 20 })}
+                            ${makeRoseUnit({ x: 94, y: 114, s: 0.92, bx: 122, by: 228, curve: -3, stemColor: '#3B7361', dx: -82, dy: 52, rot: -22, outer: '#F0DEC0', stroke: '#D5BA90', mid: '#FAF0DC', swirl1: '#DFC498', swirl2: '#FFFFFF', center: '#E6B85C' })}
+                            ${makeRoseUnit({ x: 146, y: 114, s: 0.92, bx: 118, by: 228, curve: 3, stemColor: '#3B7361', dx: 82, dy: 52, rot: 22, outer: '#9E2A2B', stroke: '#7A1C1D', mid: '#B83233', swirl1: '#E06364', swirl2: '#F29B9B', center: '#7A1C1D' })}
+                            ${makeRoseUnit({ x: 120, y: 92, s: 1.15, bx: 120, by: 230, curve: 0, stemColor: '#2D5A4C', dx: 0, dy: -86, rot: 8, outer: '#9E2A2B', stroke: '#7A1C1D', mid: '#B83233', swirl1: '#E06364', swirl2: '#F29B9B', center: '#E6B85C' })}
+
+                            <!-- 5. Lembo sinistro della carta kraft che si avvolge -->
+                            <g id="bf-flap-left" style="opacity:0;transform:translate(-86px,24px) rotate(-28deg) scaleX(0.48);transform-box:view-box;transform-origin:112px 215px;transition:opacity 0.45s ease,transform 0.85s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M64 128 Q106 144 148 164 L128 215 L112 215 Z" fill="#D2B58A" stroke="#B29467" stroke-width="1"/>
+                                <path d="M84 138 L117 206" fill="none" stroke="rgba(140,108,68,0.28)" stroke-width="1"/>
+                            </g>
+
+                            <!-- 6. Lembo destro della carta kraft che si richiude incrociando sopra -->
+                            <g id="bf-flap-right" style="opacity:0;transform:translate(86px,24px) rotate(28deg) scaleX(0.48);transform-box:view-box;transform-origin:128px 215px;transition:opacity 0.45s ease,transform 0.85s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M176 128 Q132 146 92 172 L112 215 L128 215 Z" fill="#EAD8B7" stroke="#BEA276" stroke-width="1"/>
+                                <path d="M156 138 L123 206" fill="none" stroke="rgba(160,126,82,0.24)" stroke-width="1"/>
+                            </g>
+
+                            <!-- 7. Fascia del nastro che stringe la carta -->
+                            <g id="bf-ribbon-band" style="opacity:0;transform:scaleX(0.05);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.3s ease,transform 0.52s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M88 168 Q120 176 152 168 L149 177 Q120 185 91 177 Z" fill="#9E2A2B" stroke="#E6B85C" stroke-width="0.8"/>
+                            </g>
+
+                            <!-- 8. Code del nastro che scendono -->
+                            <g id="bf-ribbon-tails" style="opacity:0;transform:translate(0px,-6px) scaleY(0.1);transform-box:view-box;transform-origin:120px 178px;transition:opacity 0.35s ease,transform 0.5s cubic-bezier(0.22,1,0.36,1);">
+                                <path d="M117 177 Q108 196 102 208 L110 205 L112 211 Q116 196 120 179 Z" fill="#8B2324"/>
+                                <path d="M123 177 Q132 196 138 208 L130 205 L128 211 Q124 196 120 179 Z" fill="#9E2A2B"/>
+                            </g>
+
+                            <!-- 9. Fiocco bordeaux-oro che si chiude -->
+                            <g id="bf-ribbon-bow" style="opacity:0;transform:scale(0.18);transform-box:view-box;transform-origin:120px 176px;transition:opacity 0.35s ease,transform 0.55s cubic-bezier(0.34,1.56,0.64,1);">
+                                <path d="M118 175 C100 162, 86 172, 92 182 C97 190, 111 184, 118 178 Z" fill="#B83233" stroke="#E6B85C" stroke-width="0.8"/>
+                                <path d="M122 175 C140 162, 154 172, 148 182 C143 190, 129 184, 122 178 Z" fill="#B83233" stroke="#E6B85C" stroke-width="0.8"/>
+                                <ellipse cx="120" cy="176" rx="6.5" ry="5.5" fill="#9E2A2B" stroke="#E6B85C" stroke-width="1"/>
+                            </g>
+
+                            <!-- 10. Scintille -->
+                            ${makeSparkle(46, 58, 1.15, '#E6B85C')}
+                            ${makeSparkle(194, 52, 1.25, '#FFF8EB')}
+                            ${makeSparkle(78, 28, 0.9, '#E6B85C')}
+                            ${makeSparkle(166, 34, 0.95, '#FFF8EB')}
+                        </g>
+                    </svg>
+                `;
+
+                const openFullscreenProjection = () => {
+                    const existing = document.getElementById('vigilia-projection-overlay');
+                    if (existing) existing.remove();
+
+                    const prevBodyOverflow = document.body.style.overflow;
+                    document.body.style.overflow = 'hidden';
+
+                    const timers = [];
+                    const addTimer = (fn, ms) => {
+                        const id = setTimeout(fn, ms);
+                        timers.push(id);
+                        return id;
+                    };
+
+                    const motesHtml = Array.from({ length: 24 }, (_, idx) => {
+                        const left = 18 + Math.random() * 64;
+                        const top = 20 + Math.random() * 72;
+                        const size = (1.5 + Math.random() * 2.8).toFixed(1);
+                        const dur = (5 + Math.random() * 6).toFixed(2);
+                        const delay = (Math.random() * 4).toFixed(2);
+                        const dx = Math.round((Math.random() - 0.5) * 44);
+                        const color = idx % 3 === 0 ? 'rgba(255,248,235,0.9)' : 'rgba(230,184,92,0.85)';
+                        return `<span style="position:absolute;left:${left.toFixed(1)}%;top:${top.toFixed(1)}%;width:${size}px;height:${size}px;border-radius:999px;background:${color};box-shadow:0 0 8px ${color};--dx:${dx}px;opacity:0;animation:projMoteDrift ${dur}s linear ${delay}s infinite;"></span>`;
+                    }).join('');
+
+                    const petalColors = ['#B83233', '#EC9A9F', '#FAF0DC', '#E6B85C'];
+                    const petalsHtml = Array.from({ length: 12 }, (_, idx) => {
+                        const left = 4 + Math.random() * 92;
+                        const dur = (8 + Math.random() * 5).toFixed(2);
+                        const delay = (0.8 + Math.random() * 5).toFixed(2);
+                        const dx = Math.round((Math.random() - 0.5) * 90);
+                        const size = Math.round(7 + Math.random() * 6);
+                        const col = petalColors[idx % petalColors.length];
+                        return `<span style="position:absolute;left:${left.toFixed(1)}%;top:0;width:${size}px;height:${Math.round(size * 0.65)}px;border-radius:60% 40% 60% 40%;background:${col};opacity:0;--pdx:${dx}px;filter:blur(0.4px);animation:projPetalFall ${dur}s ease-in-out ${delay}s infinite;"></span>`;
+                    }).join('');
+
+                    const overlay = document.createElement('div');
+                    overlay.id = 'vigilia-projection-overlay';
+                    overlay.setAttribute('role', 'dialog');
+                    overlay.setAttribute('aria-modal', 'true');
+                    overlay.style.cssText = 'position:fixed;inset:0;z-index:1200;background:#02050c;opacity:0;transition:opacity 0.55s ease;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;';
+
+                    overlay.innerHTML = `
+                        <!-- Sfondo fisso con cono di luce, pulviscolo e grana proiettore -->
+                        <div class="pointer-events-none" style="position:fixed;inset:0;overflow:hidden;">
+                            <div style="position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(130vw,860px);height:min(130vw,860px);border-radius:999px;background:radial-gradient(circle,rgba(230,184,92,0.22) 0%,rgba(116,168,146,0.09) 34%,rgba(19,34,56,0.12) 58%,transparent 75%);filter:blur(18px);"></div>
+                            <div style="position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:110px;height:28px;border-radius:999px;background:radial-gradient(circle,rgba(255,250,230,0.95) 0%,rgba(230,184,92,0.45) 45%,transparent 75%);filter:blur(5px);"></div>
+                            <div class="proj-beam" style="position:absolute;left:50%;top:-10px;width:min(145vw,920px);height:112vh;clip-path:polygon(45% 0%,55% 0%,100% 100%,0% 100%);background:linear-gradient(180deg,rgba(255,248,225,0.28) 0%,rgba(230,184,92,0.13) 38%,rgba(116,168,146,0.05) 72%,transparent 100%);filter:blur(10px);"></div>
+                            <div class="proj-flicker" style="position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:min(95vw,560px);height:92vh;clip-path:polygon(44% 0%,56% 0%,92% 100%,8% 100%);background:linear-gradient(180deg,rgba(255,253,242,0.2) 0%,rgba(230,184,92,0.09) 46%,transparent 92%);filter:blur(16px);"></div>
+                            ${motesHtml}
+                            ${petalsHtml}
+                            <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.018) 0px,rgba(255,255,255,0.018) 1px,transparent 1px,transparent 3px);"></div>
+                            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 42%,rgba(2,5,12,0.88) 100%);"></div>
+                        </div>
+
+                        <button id="proj-close-top" type="button" aria-label="Chiudi proiezione" style="position:fixed;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));z-index:30;" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#FFF8EB] backdrop-blur-md flex items-center justify-center text-base shadow-lg transition-all active:scale-95">
+                            ✕
+                        </button>
+
+                        <div class="proj-flicker relative z-10 min-h-full w-full flex flex-col items-center justify-center px-5 pt-14 pb-10 text-center">
+                            <div id="proj-bouquet-stage" class="relative flex items-center justify-center">
+                                <div id="proj-halo" class="pointer-events-none absolute w-[min(76vw,340px)] h-[min(76vw,340px)] rounded-full bg-[radial-gradient(circle,rgba(255,244,214,0.28)_0%,rgba(230,184,92,0.1)_48%,transparent_72%)] blur-xl opacity-0 transition-opacity duration-700"></div>
+
+                                ${buildBouquetSvg()}
+
+                                <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+                                    <div id="proj-light-sweep" style="position:absolute;top:-20%;left:0;width:36%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,250,235,0.48),transparent);opacity:0;"></div>
+                                </div>
+                            </div>
+
+                            <p id="proj-caption" class="mt-2 text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#E6B85C]/90 opacity-0 translate-y-2 transition-all duration-700" style="text-shadow:0 0 18px rgba(230,184,92,0.65);">
+                                Intanto tieni questi ✨
+                            </p>
+
+                            <div id="proj-divider" class="my-4 h-px bg-gradient-to-r from-transparent via-[#E6B85C] to-transparent transition-all duration-700 ease-out" style="width:0px;box-shadow:0 0 12px rgba(230,184,92,0.8);"></div>
+
+                            <div id="proj-final-text" class="max-w-lg mx-auto space-y-2.5 opacity-0 translate-y-3 transition-all duration-900 ease-out">
+                                <div class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#E6B85C]" style="text-shadow:0 0 14px rgba(230,184,92,0.75);">
+                                    ${gift.finalRevealTitle || 'BUONA VIGILIA'}
+                                </div>
+                                <p class="font-holiday text-2xl sm:text-4xl font-semibold text-[#FFFDF7] leading-snug" style="text-shadow:0 0 24px rgba(255,244,214,0.35),0 2px 12px rgba(0,0,0,0.85);">
+                                    ${gift.finalRevealText}
+                                </p>
+                            </div>
+
+                            <div id="proj-controls" class="mt-8 flex items-center justify-center gap-3 opacity-0 transition-opacity duration-700">
+                                <button id="proj-replay-btn" type="button" class="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-[#E6B85C]/40 text-[#F5E6C8] text-xs font-semibold backdrop-blur-md transition-all active:scale-95">
+                                    ↺ Rivedi
+                                </button>
+                                <button id="proj-done-btn" type="button" class="px-5 py-2 rounded-full bg-gradient-to-r from-[#E6B85C] to-[#C8963E] text-slate-950 text-xs font-bold shadow-lg hover:brightness-110 transition-all active:scale-95">
+                                    Torna alla casella
+                                </button>
+                            </div>
+                        </div>
+                    `;
+
+                    document.body.appendChild(overlay);
+
+                    const closeTopBtn = overlay.querySelector('#proj-close-top');
+                    const doneBtn = overlay.querySelector('#proj-done-btn');
+                    const replayBtn = overlay.querySelector('#proj-replay-btn');
+                    const haloEl = overlay.querySelector('#proj-halo');
+                    const bouquetSvg = overlay.querySelector('#bf-sway-svg');
+                    const cinchGroup = overlay.querySelector('#bf-cinch-group');
+                    const wrapBack = overlay.querySelector('#bf-wrap-back');
+                    const tissueBack = overlay.querySelector('#bf-tissue-back');
+                    const foliageLeft = overlay.querySelector('#bf-foliage-left');
+                    const foliageRight = overlay.querySelector('#bf-foliage-right');
+                    const babysBreath = overlay.querySelector('#bf-babys-breath');
+                    const flapLeft = overlay.querySelector('#bf-flap-left');
+                    const flapRight = overlay.querySelector('#bf-flap-right');
+                    const ribbonBand = overlay.querySelector('#bf-ribbon-band');
+                    const ribbonTails = overlay.querySelector('#bf-ribbon-tails');
+                    const ribbonBow = overlay.querySelector('#bf-ribbon-bow');
+                    const lightSweep = overlay.querySelector('#proj-light-sweep');
+                    const captionEl = overlay.querySelector('#proj-caption');
+                    const dividerEl = overlay.querySelector('#proj-divider');
+                    const finalTextEl = overlay.querySelector('#proj-final-text');
+                    const controlsEl = overlay.querySelector('#proj-controls');
+
+                    const closeProjection = (isReplay = false) => {
+                        timers.forEach(clearTimeout);
+                        timers.length = 0;
+                        window.removeEventListener('keydown', onKeyDown);
+                        overlay.style.opacity = '0';
+                        document.body.style.overflow = prevBodyOverflow;
+                        setTimeout(() => overlay.remove(), 450);
+
+                        if (!isReplay && typeof window.unlockBonus25 === 'function') {
+                            setTimeout(() => window.unlockBonus25(true), 460);
+                        }
+                    };
+
+                    const onKeyDown = (e) => {
+                        if (e.key === 'Escape') closeProjection(false);
+                    };
+
+                    closeTopBtn.addEventListener('click', () => closeProjection(false));
+                    doneBtn.addEventListener('click', () => closeProjection(false));
+                    replayBtn.addEventListener('click', () => {
+                        closeProjection(true);
+                        setTimeout(openFullscreenProjection, 480);
+                    });
+                    window.addEventListener('keydown', onKeyDown);
+
+                    // 1. Accensione proiettore e alone centrale
+                    requestAnimationFrame(() => {
+                        overlay.style.opacity = '1';
+                    });
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        haloEl.style.opacity = '1';
+                    }, 180);
+
+                    // 2. I 10 fiori (con gambo) arrivano da tutte le direzioni e si uniscono
+                    const flowerUnits = overlay.querySelectorAll('.bf-flower-unit');
+                    flowerUnits.forEach((unit, idx) => {
+                        const delay = idx === flowerUnits.length - 1 ? 1160 : 260 + idx * 95;
+                        addTimer(() => {
+                            if (!overlay.isConnected) return;
+                            unit.style.opacity = '1';
+                            unit.style.transform = 'translate(0px,0px) rotate(0deg) scale(1)';
+                        }, delay);
+                    });
+
+                    // 3. Foglie e nebbiolina si infilano dietro per completare il mazzo
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        foliageLeft.style.opacity = '1';
+                        foliageLeft.style.transform = 'translate(0px,0px) rotate(0deg)';
+                        foliageRight.style.opacity = '1';
+                        foliageRight.style.transform = 'translate(0px,0px) rotate(0deg)';
+                    }, 1300);
+
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        babysBreath.style.opacity = '1';
+                        babysBreath.style.transform = 'translate(0px,0px) scale(1)';
+                    }, 1480);
+
+                    // 4. La carta kraft posteriore sale dietro ai fiori + velo crema
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        wrapBack.style.opacity = '1';
+                        wrapBack.style.transform = 'translate(0px,0px) scale(1)';
+                    }, 1680);
+
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        tissueBack.style.opacity = '1';
+                        tissueBack.style.transform = 'translate(0px,0px) scaleY(1)';
+                    }, 1850);
+
+                    // 5. I due lembi frontali della carta si ripiegano e si incrociano
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        flapLeft.style.opacity = '1';
+                        flapLeft.style.transform = 'translate(0px,0px) rotate(0deg) scaleX(1)';
+                    }, 2080);
+
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        flapRight.style.opacity = '1';
+                        flapRight.style.transform = 'translate(0px,0px) rotate(0deg) scaleX(1)';
+                    }, 2350);
+
+                    // 6. Il nastro fascia la carta con una leggera stretta ("cinch")
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        ribbonBand.style.opacity = '1';
+                        ribbonBand.style.transform = 'scaleX(1)';
+                        cinchGroup.classList.add('proj-cinch');
+                    }, 2860);
+
+                    // 7. Code del nastro, fiocco e coriandoli sopra la proiezione
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        ribbonTails.style.opacity = '1';
+                        ribbonTails.style.transform = 'translate(0px,0px) scaleY(1)';
+                        ribbonBow.style.opacity = '1';
+                        ribbonBow.style.transform = 'scale(1)';
+                        if (typeof confetti === 'function') {
+                            confetti({
+                                zIndex: 9999,
+                                particleCount: 110,
+                                spread: 100,
+                                origin: { y: 0.48 },
+                                colors: ['#B83233', '#FFF8EB', '#E6B85C', '#74A892', '#EC9A9F']
+                            });
+                        }
+                    }, 3080);
+
+                    // 8. Scintille, lampo di luce sul mazzo, dondolio leggero e didascalia
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        overlay.querySelectorAll('.bf-sparkle').forEach((sp, i) => {
+                            addTimer(() => {
+                                if (!overlay.isConnected) return;
+                                sp.style.opacity = '1';
+                                sp.style.transform = 'scale(1)';
+                            }, i * 80);
+                        });
+                        lightSweep.classList.add('proj-sweep-active');
+                        bouquetSvg.classList.add('proj-sway');
+                        captionEl.classList.remove('opacity-0', 'translate-y-2');
+                    }, 3320);
+
+                    // 9. Riga dorata, frase finale proiettata e controlli
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        dividerEl.style.width = 'min(48vw, 180px)';
+                        finalTextEl.classList.remove('opacity-0', 'translate-y-3');
+                    }, 3760);
+
+                    addTimer(() => {
+                        if (!overlay.isConnected) return;
+                        controlsEl.classList.remove('opacity-0');
+                    }, 4300);
+                };
+
                 const globeWrap = document.createElement('div');
                 globeWrap.className = 'mt-2.5 flex flex-col items-center space-y-3';
 
@@ -1892,7 +3947,7 @@
                         </div>
                     </div>
 
-                    <!-- Fase 2: Dedica della Vigilia & Rivelazione Finale -->
+                    <!-- Fase 2: Dedica della Vigilia & Pulsante Proiezione -->
                     <div id="snowglobe-finale" class="hidden w-full space-y-2.5">
                         <div class="p-3.5 rounded-xl bg-[#F5E6C8]/[0.08] border border-[#E6B85C]/40 text-center">
                             <div id="snowglobe-letter" class="font-holiday text-lg sm:text-xl text-[#F5E6C8] leading-snug space-y-1.5"></div>
@@ -1901,11 +3956,6 @@
                         <button id="snowglobe-reveal-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E6B85C] via-[#F3D078] to-[#C8963E] text-slate-950 font-bold text-sm shadow-lg hover:brightness-110 transition-all active:scale-95">
                             ✨ Scopri il Regalo della Vigilia ✨
                         </button>
-
-                        <div id="snowglobe-real-box" class="hidden p-3.5 rounded-xl bg-gradient-to-br from-[#2D5A4C] to-[#1B3A30] border-2 border-[#E6B85C] text-center space-y-1 shadow-xl">
-                            <div class="text-[11px] font-bold uppercase tracking-widest text-[#E6B85C]">${gift.finalRevealTitle || 'BUONA VIGILIA'}</div>
-                            <p class="text-sm font-semibold text-white leading-relaxed">${gift.finalRevealText}</p>
-                        </div>
                     </div>
                 `;
 
@@ -1920,7 +3970,6 @@
                 const finaleEl = globeWrap.querySelector('#snowglobe-finale');
                 const letterEl = globeWrap.querySelector('#snowglobe-letter');
                 const revealBtn = globeWrap.querySelector('#snowglobe-reveal-btn');
-                const realBox = globeWrap.querySelector('#snowglobe-real-box');
 
                 const gFlakes = Array.from({ length: 44 }, () => ({
                     x: Math.random() * 176,
@@ -1976,11 +4025,13 @@
                         }
 
                         setTimeout(() => {
+                            if (!finaleEl.isConnected) return;
                             finaleEl.classList.remove('hidden');
                             scrollModalToElement(finaleEl);
                             const lines = gift.letterLines || [];
                             lines.forEach((line, i) => {
                                 setTimeout(() => {
+                                    if (!letterEl.isConnected) return;
                                     const p = document.createElement('p');
                                     p.textContent = line;
                                     p.className = 'opacity-0 transition-opacity duration-700';
@@ -2007,16 +4058,8 @@
                     if (isRubbing) boostGlobe(2.5);
                 });
 
-                revealBtn.addEventListener('click', () => {
-                    revealBtn.classList.add('hidden');
-                    realBox.classList.remove('hidden');
-                    scrollModalToElement(realBox);
-                    if (typeof confetti === 'function') {
-                        confetti({ particleCount: 110, spread: 100, origin: { y: 0.65 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
-                    }
-                });
+                revealBtn.addEventListener('click', openFullscreenProjection);
             }
-
             // 19. LA BUSTA DI CERA ('waxseal')
             if (gift.type === 'waxseal') {
                 const envWrap = document.createElement('div');
@@ -2074,6 +4117,7 @@
                 });
             }
 
+            // 20. MINI-STORIE / 3 SCHEDE DA SCORRERE ('stories')
             // 20. MAZZO DI POLAROID CON SVILUPPO RULLINO ('polaroid_stack')
             if (gift.type === 'polaroid_stack') {
                 const photos = gift.photos || [];
@@ -2198,127 +4242,369 @@
                 modalBody.appendChild(stackWrap);
             }
 
-            // 21. MINI PUZZLE DINAMICO ('puzzle') - es. 3x3, 4x4, 5x5
-            if (gift.type === 'puzzle') {
-                const size = gift.gridSize || 4; // Default 4x4 = 16 pezzi
-                const totalTiles = size * size;
+            // 22. CASSAFORTE IN 3 PASSAGGI ('safe') - 6 cifre + scanner impronta + frase animata
+            if (gift.type === 'safe') {
+                const safeStorageKey = `winter_advent_safe_unlocked_${day}`;
+                const isAlreadyUnlocked = localStorage.getItem(safeStorageKey) === 'true';
 
-                const puzzleWrap = document.createElement('div');
-                puzzleWrap.className = 'mt-3 flex flex-col items-center space-y-3';
+                const safeWrap = document.createElement('div');
+                safeWrap.className = 'mt-3 space-y-3';
 
-                const board = document.createElement('div');
-                board.className = 'grid gap-1 w-full max-w-[300px] aspect-square bg-slate-950/80 p-1.5 rounded-xl border border-[#E6B85C]/50 shadow-xl select-none';
-                board.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
-                board.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
+                safeWrap.innerHTML = `
+                    <!-- STEP 1: TASTIERINO CODICE -->
+                    <div id="safe-step-1" class="${isAlreadyUnlocked ? 'hidden' : ''} p-4 rounded-xl bg-white/[0.05] border border-[#E6B85C]/40 space-y-3 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-[#E6B85C]">PASSAGGIO 1 / 3 • CODICE</div>
+                        <p class="text-xs text-slate-300">Inserisci il codice segreto a 6 cifre per aprirla</p>
+                        <div id="safe-display" class="py-2.5 px-3 rounded-xl bg-slate-950/90 border border-white/15 font-mono text-xl sm:text-2xl tracking-[0.35em] sm:tracking-[0.45em] pl-[0.35em] text-[#F5E6C8]">
+                            ••••••
+                        </div>
+                        <p id="safe-error" class="hidden text-xs text-rose-300 font-semibold"></p>
+                        <div class="space-y-2">
+                            <p id="safe-hint" class="hidden text-xs text-[#E6B85C] italic bg-[#E6B85C]/10 border border-[#E6B85C]/30 rounded-lg px-3 py-2">
+                                💡 ${gift.hint || 'Pensa a una data nel formato GGMMAA'}
+                            </p>
+                            <p id="safe-hint-2" class="hidden text-xs text-[#F5E6C8] font-medium bg-[#9E2A2B]/25 border border-[#E6B85C]/60 rounded-lg px-3 py-2">
+                                🔓 ${gift.hint2 || 'Il giorno in cui ci siamo conosciuti'}
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 max-w-[230px] mx-auto pt-1">
+                            ${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-num="${n}" class="safe-key py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/10 text-white font-bold text-lg active:scale-95 transition-all">${n}</button>`).join('')}
+                            <button type="button" id="safe-clear" class="py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-400/20 text-rose-200 font-bold text-sm active:scale-95 transition-all">C</button>
+                            <button type="button" data-num="0" class="safe-key py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.18] border border-white/10 text-white font-bold text-lg active:scale-95 transition-all">0</button>
+                            <button type="button" id="safe-ok" class="py-2.5 rounded-xl bg-gradient-to-r from-[#E6B85C] to-[#C8963E] text-slate-950 font-bold text-sm active:scale-95 transition-all">OK</button>
+                        </div>
+                    </div>
 
-                const statusEl = document.createElement('div');
-                statusEl.className = 'text-xs font-semibold text-[#E6B85C]';
-                statusEl.textContent = `Mosse: 0 • ${totalTiles} pezzi`;
+                    <!-- STEP 2: SCANNER IMPRONTA DIGITALE (3 SECONDI) -->
+                    <div id="safe-step-2" class="hidden p-4 rounded-xl bg-white/[0.05] border border-[#74A892]/50 space-y-3 text-center">
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-[#A3D1BE]">PASSAGGIO 2 / 3 • VERIFICA BIOMETRICA</div>
+                        <p class="text-xs text-slate-300">Codice corretto! Ora conferma la tua identità</p>
 
-                const winBox = document.createElement('div');
-                winBox.className = 'hidden w-full p-3.5 rounded-xl bg-[#2D5A4C]/60 border border-[#74A892] text-center text-sm font-semibold text-[#F5E6C8]';
-                winBox.textContent = gift.winText || 'Puzzle completato! ✨';
+                        <div class="flex flex-col items-center py-2">
+                            <div id="safe-scanner-pad"
+                                 role="button"
+                                 tabindex="0"
+                                 aria-label="Tieni premuto per scansionare l'impronta"
+                                 class="relative w-32 h-32 rounded-full bg-slate-950/85 border-2 border-white/15 flex items-center justify-center cursor-pointer overflow-hidden transition-all duration-200 shadow-inner"
+                                 style="touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;">
 
-                const shuffleBtn = document.createElement('button');
-                shuffleBtn.type = 'button';
-                shuffleBtn.className = 'px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-slate-200 text-xs font-semibold transition-all';
-                shuffleBtn.textContent = '🔀 Mescola di nuovo';
+                                <svg viewBox="0 0 120 120" class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none">
+                                    <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"></circle>
+                                    <circle id="safe-scan-ring" cx="60" cy="60" r="50" fill="none" stroke="#E6B85C" stroke-width="6" stroke-linecap="round"></circle>
+                                </svg>
 
-                let order = Array.from({ length: totalTiles }, (_, i) => i);
-                let selectedPos = null;
-                let moves = 0;
-                let solved = false;
+                                <svg id="safe-fp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-14 h-14 text-slate-300 transition-colors duration-200 pointer-events-none">
+                                    <path d="M4 11a8 8 0 0 1 16 0" />
+                                    <path d="M4 11c0 2.5-.2 4.5-.8 6.5" />
+                                    <path d="M20 11c0 2-.1 3.8-.6 5.5" />
+                                    <path d="M7 11a5 5 0 0 1 10 0" />
+                                    <path d="M7 11c0 3-.4 5.8-1.6 8.3" />
+                                    <path d="M17 11c0 2.8-.4 5.5-1.4 8" />
+                                    <path d="M10 11a2 2 0 0 1 4 0" />
+                                    <path d="M10 11c0 3-.4 6-1.8 8.8" />
+                                    <path d="M14 11c0 2.8-.5 5.5-1.8 8.5" />
+                                    <path d="M12 11c0 2.8-.3 5.2-1.2 7.6" />
+                                </svg>
 
-                function shuffleOrder() {
-                    do {
-                        for (let i = order.length - 1; i > 0; i--) {
-                            const j = Math.floor(Math.random() * (i + 1));
-                            [order[i], order[j]] = [order[j], order[i]];
-                        }
-                    } while (order.every((val, idx) => val === idx));
-                }
+                                <span id="safe-scan-check" class="hidden text-4xl font-bold text-[#A3D1BE] pointer-events-none">✓</span>
 
-                function renderBoard() {
-                    board.innerHTML = '';
-                    const posStep = size > 1 ? 100 / (size - 1) : 0;
+                                <div id="safe-scan-line" class="hidden absolute inset-x-4 h-0.5 bg-[#E6B85C] shadow-[0_0_10px_#E6B85C] pointer-events-none" style="top: 50%;"></div>
+                            </div>
 
-                    order.forEach((pieceIdx, pos) => {
-                        const tile = document.createElement('button');
-                        tile.type = 'button';
-                        const row = Math.floor(pieceIdx / size);
-                        const col = pieceIdx % size;
+                            <div id="safe-scan-percent" class="mt-2.5 font-mono text-sm font-bold text-[#E6B85C]">0%</div>
+                            <p id="safe-scan-status" class="mt-0.5 text-xs font-semibold text-slate-300">
+                                👆 Tieni premuto il dito sul cerchio per 3 secondi
+                            </p>
+                        </div>
+                    </div>
 
-                        tile.className = `relative w-full h-full rounded-[4px] overflow-hidden transition-all duration-150 focus:outline-none ${
-                            selectedPos === pos
-                                ? 'ring-2 ring-[#E6B85C] scale-95 z-10 shadow-lg'
-                                : 'hover:brightness-110'
-                        }`;
-                        tile.style.backgroundImage = `url('${gift.imageUrl}')`;
-                        tile.style.backgroundSize = `${size * 100}% ${size * 100}%`;
-                        tile.style.backgroundPosition = `${col * posStep}% ${row * posStep}%`;
+                    <!-- STEP 3: FILE DECLASSIFICATO CON RIVELAZIONE ANIMATA -->
+                    <div id="safe-step-3" class="${isAlreadyUnlocked ? '' : 'hidden'} relative overflow-hidden p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#0F1E33] via-[#132640] to-[#0B1626] border border-[#E6B85C]/55 shadow-[0_18px_45px_rgba(0,0,0,0.55)] text-center space-y-4">
+                        <div class="pointer-events-none absolute -top-12 -right-12 w-32 h-32 rounded-full bg-[#E6B85C]/12 blur-2xl"></div>
+                        <div class="pointer-events-none absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-[#74A892]/12 blur-2xl"></div>
 
-                        tile.addEventListener('click', () => {
-                            if (solved) return;
+                        <div class="relative flex items-center justify-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] text-[#A3D1BE]">
+                            <span class="w-2 h-2 rounded-full bg-[#74A892] shadow-[0_0_8px_#74A892]"></span>
+                            <span id="safe-reveal-label"></span>
+                        </div>
 
-                            if (selectedPos === null) {
-                                selectedPos = pos;
-                                renderBoard();
-                            } else if (selectedPos === pos) {
-                                selectedPos = null;
-                                renderBoard();
-                            } else {
-                                [order[selectedPos], order[pos]] = [order[pos], order[selectedPos]];
-                                selectedPos = null;
-                                moves++;
-                                statusEl.textContent = `Mosse: ${moves} • ${totalTiles} pezzi`;
-                                renderBoard();
+                        <div id="safe-reveal-line" class="h-px bg-gradient-to-r from-transparent via-[#E6B85C] to-transparent mx-auto transition-all duration-700 ease-out" style="width: 0px;"></div>
 
-                                if (order.every((val, idx) => val === idx)) {
-                                    solved = true;
-                                    statusEl.textContent = `Completato in ${moves} mosse! 🎉`;
-                                    winBox.classList.remove('hidden');
-                                    board.classList.remove('gap-1');
-                                    board.classList.add('gap-0');
-                                    scrollModalToElement(winBox);
+                        <div class="relative min-h-[104px] flex flex-col items-center justify-center space-y-2.5 px-1">
+                            <p class="font-holiday text-2xl sm:text-[26px] font-semibold text-[#FFF8EB] leading-snug">
+                                <span id="safe-reveal-typed"></span><span id="safe-reveal-cursor" class="typewriter-cursor"></span>
+                            </p>
+                            <p id="safe-reveal-note" class="text-xs sm:text-sm italic text-[#E6B85C]/90 opacity-0 translate-y-2 transition-all duration-700 ease-out"></p>
+                        </div>
 
-                                    if (typeof confetti === 'function') {
-                                        confetti({
-                                            particleCount: 80,
-                                            spread: 80,
-                                            origin: { y: 0.65 },
-                                            colors: ['#E6B85C', '#FFFDF7', '#74A892', '#9E2A2B']
-                                        });
-                                    }
-                                }
-                            }
-                        });
+                        <div id="safe-reveal-footer" class="relative pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400 opacity-0 transition-opacity duration-700">
+                            <span>${day} DIC 2026 • SBLOCCATO</span>
+                            <button id="safe-replay-btn" type="button" class="text-[#E6B85C] hover:text-[#FFF8EB] font-semibold transition-colors">
+                                ↺ Rivedi
+                            </button>
+                        </div>
+                    </div>
+                `;
 
-                        board.appendChild(tile);
+                modalBody.appendChild(safeWrap);
+
+                const step1 = safeWrap.querySelector('#safe-step-1');
+                const step2 = safeWrap.querySelector('#safe-step-2');
+                const step3 = safeWrap.querySelector('#safe-step-3');
+                const displayEl = safeWrap.querySelector('#safe-display');
+                const errorEl = safeWrap.querySelector('#safe-error');
+                const hintEl = safeWrap.querySelector('#safe-hint');
+                const hint2El = safeWrap.querySelector('#safe-hint-2');
+
+                // Elementi scanner (Step 2)
+                const scannerPad = safeWrap.querySelector('#safe-scanner-pad');
+                const scanRing = safeWrap.querySelector('#safe-scan-ring');
+                const fpIcon = safeWrap.querySelector('#safe-fp-icon');
+                const scanCheck = safeWrap.querySelector('#safe-scan-check');
+                const scanLine = safeWrap.querySelector('#safe-scan-line');
+                const scanPercent = safeWrap.querySelector('#safe-scan-percent');
+                const scanStatus = safeWrap.querySelector('#safe-scan-status');
+
+                // Elementi frase animata (Step 3)
+                const labelEl = safeWrap.querySelector('#safe-reveal-label');
+                const revealLine = safeWrap.querySelector('#safe-reveal-line');
+                const typedEl = safeWrap.querySelector('#safe-reveal-typed');
+                const cursorEl = safeWrap.querySelector('#safe-reveal-cursor');
+                const noteEl = safeWrap.querySelector('#safe-reveal-note');
+                const footerEl = safeWrap.querySelector('#safe-reveal-footer');
+                const replayBtn = safeWrap.querySelector('#safe-replay-btn');
+
+                const mainText = gift.revealMain || '';
+                labelEl.textContent = gift.revealLabel || 'FILE DECLASSIFICATO';
+                noteEl.textContent = gift.revealNote || '';
+
+                function playReveal(withConfetti = false) {
+                    if (activeTypewriterTimeout) {
+                        clearTimeout(activeTypewriterTimeout);
+                        activeTypewriterTimeout = null;
+                    }
+
+                    typedEl.textContent = '';
+                    cursorEl.classList.remove('hidden');
+                    noteEl.classList.add('opacity-0', 'translate-y-2');
+                    footerEl.classList.add('opacity-0');
+
+                    revealLine.style.transition = 'none';
+                    revealLine.style.width = '0px';
+                    void revealLine.offsetWidth;
+                    revealLine.style.transition = '';
+                    requestAnimationFrame(() => {
+                        revealLine.style.width = '64px';
                     });
+
+                    let i = 0;
+                    function typeChar() {
+                        if (!typedEl.isConnected) return;
+                        if (i < mainText.length) {
+                            const ch = mainText.charAt(i);
+                            typedEl.textContent += ch;
+                            i++;
+                            const delay = (ch === ':' || ch === ',') ? 280 : (ch === '.' ? 320 : 38);
+                            activeTypewriterTimeout = setTimeout(typeChar, delay);
+                        } else {
+                            activeTypewriterTimeout = setTimeout(() => {
+                                if (!typedEl.isConnected) return;
+                                cursorEl.classList.add('hidden');
+                                noteEl.classList.remove('opacity-0', 'translate-y-2');
+                                footerEl.classList.remove('opacity-0');
+                                scrollModalToElement(footerEl);
+
+                                if (withConfetti && typeof confetti === 'function') {
+                                    confetti({
+                                        particleCount: 50,
+                                        spread: 65,
+                                        origin: { y: 0.65 },
+                                        colors: ['#E6B85C', '#FFFDF7', '#74A892']
+                                    });
+                                }
+                            }, 220);
+                        }
+                    }
+
+                    activeTypewriterTimeout = setTimeout(typeChar, 260);
                 }
 
-                shuffleBtn.addEventListener('click', () => {
-                    solved = false;
-                    moves = 0;
-                    selectedPos = null;
-                    statusEl.textContent = `Mosse: 0 • ${totalTiles} pezzi`;
-                    winBox.classList.add('hidden');
-                    board.classList.remove('gap-0');
-                    board.classList.add('gap-1');
-                    shuffleOrder();
-                    renderBoard();
+                replayBtn.addEventListener('click', () => playReveal(false));
+
+                if (isAlreadyUnlocked) {
+                    setTimeout(() => playReveal(false), 180);
+                }
+
+                // --- Logica Step 1 (Codice a 6 cifre) ---
+                let entered = '';
+                let wrongAttempts = 0;
+                const targetCode = String(gift.code || '010826').trim();
+
+                const updateDisplay = () => {
+                    displayEl.textContent = entered.padEnd(targetCode.length, '•');
+                };
+                updateDisplay();
+
+                safeWrap.querySelectorAll('.safe-key').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        if (entered.length < targetCode.length) {
+                            entered += btn.dataset.num;
+                            errorEl.classList.add('hidden');
+                            updateDisplay();
+                        }
+                    });
                 });
 
-                shuffleOrder();
-                renderBoard();
+                safeWrap.querySelector('#safe-clear').addEventListener('click', () => {
+                    entered = '';
+                    errorEl.classList.add('hidden');
+                    updateDisplay();
+                });
 
-                puzzleWrap.appendChild(board);
-                puzzleWrap.appendChild(statusEl);
-                puzzleWrap.appendChild(winBox);
-                puzzleWrap.appendChild(shuffleBtn);
-                modalBody.appendChild(puzzleWrap);
+                safeWrap.querySelector('#safe-ok').addEventListener('click', () => {
+                    if (entered === targetCode) {
+                        step1.classList.add('hidden');
+                        step2.classList.remove('hidden');
+                        scrollModalToElement(step2);
+                        if (typeof confetti === 'function') {
+                            confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 }, colors: ['#E6B85C', '#FFFDF7', '#74A892'] });
+                        }
+                    } else if (entered.length < targetCode.length) {
+                        errorEl.textContent = `Inserisci tutte e ${targetCode.length} le cifre! 🔢`;
+                        errorEl.classList.remove('hidden');
+                    } else {
+                        wrongAttempts++;
+                        if (wrongAttempts === 1) {
+                            errorEl.textContent = 'Codice sbagliato, riprova! Ecco un indizio 👇';
+                            hintEl.classList.remove('hidden');
+                            scrollModalToElement(hintEl);
+                        } else if (wrongAttempts === 3) {
+                            errorEl.textContent = 'Ancora sbagliato! Ecco un secondo indizio 👇';
+                            hint2El.classList.remove('hidden');
+                            scrollModalToElement(hint2El);
+                        } else {
+                            errorEl.textContent = 'Codice sbagliato, riprova! ❌';
+                        }
+                        errorEl.classList.remove('hidden');
+                        displayEl.classList.remove('shake-locked');
+                        void displayEl.offsetWidth;
+                        displayEl.classList.add('shake-locked');
+                        entered = '';
+                        updateDisplay();
+                    }
+                });
+
+                // --- Logica Step 2 (Scanner impronta 3 secondi) ---
+                const SCAN_DURATION = 3000;
+                const RING_CIRC = 2 * Math.PI * 50;
+                scanRing.style.strokeDasharray = `${RING_CIRC}`;
+                scanRing.style.strokeDashoffset = `${RING_CIRC}`;
+
+                let isScanning = false;
+                let verified = false;
+                let scanStart = 0;
+                let scanRaf = null;
+
+                function detachEndListeners() {
+                    window.removeEventListener('pointerup', handleScanEnd);
+                    window.removeEventListener('pointercancel', handleScanEnd);
+                }
+
+                function completeScan() {
+                    verified = true;
+                    isScanning = false;
+                    detachEndListeners();
+                    if (scanRaf) {
+                        cancelAnimationFrame(scanRaf);
+                        scanRaf = null;
+                    }
+
+                    localStorage.setItem(safeStorageKey, 'true');
+
+                    scanLine.classList.add('hidden');
+                    scannerPad.classList.remove('scale-95', 'border-[#E6B85C]', 'cursor-pointer', 'shadow-[0_0_28px_rgba(230,184,92,0.5)]');
+                    scannerPad.classList.add('border-[#74A892]', 'bg-[#2D5A4C]/50', 'shadow-[0_0_30px_rgba(116,168,146,0.65)]');
+                    scanRing.setAttribute('stroke', '#74A892');
+                    scanRing.style.strokeDashoffset = '0';
+                    scanPercent.textContent = '100%';
+                    scanPercent.className = 'mt-2.5 font-mono text-sm font-bold text-[#A3D1BE]';
+                    fpIcon.classList.add('hidden');
+                    scanCheck.classList.remove('hidden');
+                    scanStatus.textContent = 'Identità verificata! Apertura in corso... ✓';
+                    scanStatus.className = 'mt-0.5 text-xs font-semibold text-[#A3D1BE]';
+
+                    if (navigator.vibrate) navigator.vibrate([40, 30, 90]);
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 70, spread: 75, origin: { y: 0.65 }, colors: ['#74A892', '#E6B85C', '#FFFDF7'] });
+                    }
+
+                    setTimeout(() => {
+                        if (!step2.isConnected) return;
+                        step2.classList.add('hidden');
+                        step3.classList.remove('hidden');
+                        scrollModalToElement(step3);
+                        playReveal(true);
+                    }, 850);
+                }
+
+                function tickScan(now) {
+                    if (!isScanning || !scannerPad.isConnected) {
+                        detachEndListeners();
+                        return;
+                    }
+                    const elapsed = now - scanStart;
+                    const progress = Math.min(1, elapsed / SCAN_DURATION);
+                    scanRing.style.strokeDashoffset = `${RING_CIRC * (1 - progress)}`;
+                    scanPercent.textContent = `${Math.round(progress * 100)}%`;
+
+                    const wave = (Math.sin(elapsed / 220) + 1) / 2;
+                    scanLine.style.top = `${18 + wave * 64}%`;
+
+                    if (progress >= 1) {
+                        completeScan();
+                    } else {
+                        scanRaf = requestAnimationFrame(tickScan);
+                    }
+                }
+
+                function handleScanEnd() {
+                    detachEndListeners();
+                    if (!isScanning || verified) return;
+                    isScanning = false;
+                    if (scanRaf) {
+                        cancelAnimationFrame(scanRaf);
+                        scanRaf = null;
+                    }
+                    scanLine.classList.add('hidden');
+                    scannerPad.classList.remove('scale-95', 'border-[#E6B85C]', 'shadow-[0_0_28px_rgba(230,184,92,0.5)]');
+                    scanRing.style.strokeDashoffset = `${RING_CIRC}`;
+                    scanPercent.textContent = '0%';
+                    fpIcon.classList.remove('text-[#E6B85C]');
+                    fpIcon.classList.add('text-slate-300');
+                    scanStatus.textContent = 'Scansione interrotta — tieni premuto per 3 secondi';
+                    scanStatus.className = 'mt-0.5 text-xs font-semibold text-rose-300';
+                }
+
+                scannerPad.addEventListener('pointerdown', (e) => {
+                    if (verified || isScanning) return;
+                    e.preventDefault();
+                    isScanning = true;
+                    scanStart = performance.now();
+                    scanLine.classList.remove('hidden');
+                    scannerPad.classList.add('scale-95', 'border-[#E6B85C]', 'shadow-[0_0_28px_rgba(230,184,92,0.5)]');
+                    fpIcon.classList.remove('text-slate-300');
+                    fpIcon.classList.add('text-[#E6B85C]');
+                    scanStatus.textContent = 'Scansione in corso... non staccare il dito';
+                    scanStatus.className = 'mt-0.5 text-xs font-semibold text-[#E6B85C]';
+
+                    window.addEventListener('pointerup', handleScanEnd);
+                    window.addEventListener('pointercancel', handleScanEnd);
+                    scanRaf = requestAnimationFrame(tickScan);
+                });
+
+                scannerPad.addEventListener('contextmenu', (e) => e.preventDefault());
             }
-            
+
             modalEl.classList.remove('hidden');
             modalEl.classList.add('flex');
         }
